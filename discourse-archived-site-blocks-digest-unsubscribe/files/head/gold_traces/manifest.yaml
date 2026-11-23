@@ -1,0 +1,89 @@
+# Gold traces manifest for Discourse, managed by the appmap-gold-traces skill.
+# Record commands run from the repository root. Recordings are read from tmp/appmap
+# (appmap.yml at the root).
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  # Discourse runs examples in random order. A fixed order keeps the first-touch work
+  # (schema cache loads, warm caches) on the same example every run.
+  args: --order defined
+  # The tests need PostgreSQL and Redis. PGHOST/PGPORT/PGUSER/PGPASSWORD name the
+  # database account, RAILS_DB the test database, LOAD_PLUGINS=0 leaves the bundled
+  # plugins out of the boot.
+  record_env:
+    RAILS_ENV: test
+    LOAD_PLUGINS: "0"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # The engine sets APPMAP=true, which turns on request recording as well as rspec
+    # recording and records every request twice. Only the rspec recordings are wanted.
+    APPMAP_RECORD_REQUESTS: "false"
+
+entries:
+  - feature: login
+    test_file: spec/requests/session_controller_spec.rb
+    test_name: "success by username and password logs in correctly"
+    appmap_path: rspec/SessionController_create_when_email_is_confirmed_success_by_username_and_password_logs_in_correctly.appmap.json
+    summary: >-
+      A member logs in with username and password. POST /session.
+  - feature: login
+    test_file: spec/requests/session_controller_spec.rb
+    test_name: "#email_login with valid token returns success"
+    appmap_path: rspec/SessionController_email_login_with_valid_token_returns_success.appmap.json
+    summary: >-
+      A member logs in with an emailed token. POST /session/email-login/:token.
+  - feature: login
+    test_file: spec/requests/session_controller_spec.rb
+    test_name: "logs in an existing user with a correct code"
+    appmap_path: rspec/SessionController_verify_login_code_logs_in_an_existing_user_with_a_correct_code.appmap.json
+    summary: >-
+      A member logs in with an emailed one time code. POST /session/login-code/verify.
+  - feature: login
+    test_file: spec/requests/session_controller_spec.rb
+    test_name: "removes the session variable and the auth token cookies"
+    appmap_path: rspec/SessionController_destroy_removes_the_session_variable_and_the_auth_token_cookies.appmap.json
+    summary: >-
+      A member logs out. DELETE /session/:username.
+  - feature: account creation
+    test_file: spec/requests/session_controller_spec.rb
+    test_name: "#sso_login allows you to create an account"
+    appmap_path: rspec/SessionController_sso_login_allows_you_to_create_an_account.appmap.json
+    summary: >-
+      A first time DiscourseConnect login creates the account. GET /session/sso_login.
+  - feature: account creation
+    test_file: spec/requests/users_controller_spec.rb
+    test_name: "#perform_account_activation with valid token with response correctly logs on user"
+    appmap_path: rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user.appmap.json
+    summary: >-
+      A new member activates the account from the emailed token and is logged in. PUT /u/activate-account/:token.
+  - feature: account creation
+    test_file: spec/requests/invites_controller_spec.rb
+    test_name: "#perform_accept_invitation with an email invite redeems the invite"
+    appmap_path: rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite.appmap.json
+    summary: >-
+      An invited person accepts an email invite, InviteRedeemer creates the account. PUT /invites/show/:id.
+  - feature: content writes
+    test_file: spec/requests/posts_controller_spec.rb
+    test_name: "with api allows to create posts in import_mode"
+    appmap_path: rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode.appmap.json
+    summary: >-
+      An API key creates a post, PostCreator runs. POST /posts.
+  - feature: content writes
+    test_file: spec/requests/drafts_controller_spec.rb
+    test_name: "returns correct stream length after adding a draft"
+    appmap_path: rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft.appmap.json
+    summary: >-
+      A member saves a draft and lists drafts. POST /drafts then GET /drafts.
+  - feature: admin writes
+    test_file: spec/requests/admin/site_settings_controller_spec.rb
+    test_name: "#update when logged in as an admin sets the value when the param is present"
+    appmap_path: rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present.appmap.json
+    summary: >-
+      An admin changes a site setting. PUT /admin/site_settings/:id.
+  - feature: admin writes
+    test_file: spec/requests/categories_controller_spec.rb
+    test_name: "creates category with description containing markdown"
+    appmap_path: rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown.appmap.json
+    summary: >-
+      An admin creates a category. POST /categories.

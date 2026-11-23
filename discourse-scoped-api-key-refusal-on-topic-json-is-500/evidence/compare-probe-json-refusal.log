@@ -1,0 +1,15 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (1 AppMap(s))...
+Archiving head (1 AppMap(s))...
+Comparing...
+Base: recording /home/ubuntu/work/discourse-apikey-base/gold_traces/evidence/probe/goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_JSON_view_with_403_like_every_other_scoped_refusal.appmap.json
+Head: recording /home/ubuntu/work/discourse-apikey-head/gold_traces/evidence/probe/goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_JSON_view_with_403_like_every_other_scoped_refusal.appmap.json
+
+Traces: 0 changed, 0 new, 0 removed.
+Test failures recorded: 1.
+
+Command:       node /home/ubuntu/skills-release/appmap-review/assets/review.mjs compare --base-appmap ../discourse-apikey-base/gold_traces/evidence/probe/goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_JSON_view_with_403_like_every_other_scoped_refusal.appmap.json --head-appmap gold_traces/evidence/probe/goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_JSON_view_with_403_like_every_other_scoped_refusal.appmap.json
+Run in:        /home/ubuntu/work/discourse-apikey-head
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   not named; pass --base REV [--head REV] to have it printed here.

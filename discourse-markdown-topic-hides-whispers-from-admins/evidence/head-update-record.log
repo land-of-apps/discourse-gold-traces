@@ -1,0 +1,54 @@
+Run options: include {full_description: /(?-mix:\#show\ shows\ a\ topic\ correctly)|(?-mix:\#show\ correctly\ renders\ canonicals)|(?-mix:\#show\ uses\ viewer\-visible\ post\ count\ when\ deciding\ the\ last\ valid\ page\ \(whispers\))|(?-mix:\#feed\ renders\ rss\ of\ the\ topic)/}
+.....
+
+Finished in 15.65 seconds (files took 11.47 seconds to load)
+5 examples, 0 failures
+
+Run options: include {full_description: /(?-mix:returns\ 200\ for\ legit\ requests)|(?-mix:does\ not\ show\ hidden\ tags)|(?-mix:returns\ nothing\ from\ topic\ list\ on\ homepage\ for\ login\ required)/}
+...
+
+Finished in 10.03 seconds (files took 11.02 seconds to load)
+3 examples, 0 failures
+
+Run options: include {full_description: /\#show\ returns\ the\ requested\ tag\ in\ the\ topic\ list/}
+.
+
+Finished in 7.68 seconds (files took 11 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /properly\ preloads\ topic\ list/}
+.
+
+Finished in 9.09 seconds (files took 11.27 seconds to load)
+1 example, 0 failures
+
+  WARN #show shows a topic correctly: 980.0 KiB, 3206 events, 571 code objects, 35 SQL, 1 HTTP, 10 labels
+       warning: is large (980.0 KiB)
+       warning: has 3206 events
+  WARN #show correctly renders canonicals: 3.0 MiB, 9092 events, 972 code objects, 239 SQL, 1 HTTP, 20 labels
+       warning: is large (3.0 MiB)
+       warning: has 9092 events
+  WARN #show uses viewer-visible post count when deciding the last valid page (whispers): 12.5 MiB, 41150 events, 1013 code objects, 1528 SQL, 3 HTTP, 25 labels
+       warning: is large (12.5 MiB)
+       warning: has 41150 events
+  OK   #feed renders rss of the topic: 188.5 KiB, 550 events, 153 code objects, 18 SQL, 1 HTTP, 13 labels
+  WARN returns 200 for legit requests: 5.2 MiB, 16650 events, 650 code objects, 410 SQL, 10 HTTP, 20 labels
+       warning: is large (5.2 MiB)
+       warning: has 16650 events
+  WARN does not show hidden tags: 1.5 MiB, 4870 events, 585 code objects, 125 SQL, 1 HTTP, 14 labels
+       warning: is large (1.5 MiB)
+       warning: has 4870 events
+  WARN returns nothing from topic list on homepage for login required: 655.7 KiB, 2028 events, 259 code objects, 62 SQL, 1 HTTP, 15 labels
+       warning: is large (655.7 KiB)
+       warning: has 2028 events
+  OK   #show returns the requested tag in the topic list: 417.1 KiB, 1242 events, 327 code objects, 35 SQL, 1 HTTP, 14 labels
+  WARN properly preloads topic list: 4.0 MiB, 12522 events, 808 code objects, 394 SQL, 1 HTTP, 20 labels
+       warning: is large (4.0 MiB)
+       warning: has 12522 events
+  bless  #show correctly renders canonicals
+  bless  #feed renders rss of the topic
+  bless  returns 200 for legit requests
+  bless  does not show hidden tags
+  bless  returns nothing from topic list on homepage for login required
+  bless  properly preloads topic list
+Blessed 6, seeded 0, unchanged 3 (of 9).

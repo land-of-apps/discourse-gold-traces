@@ -1,0 +1,78 @@
+# Gold traces manifest for Discourse, managed by the appmap-gold-traces skill.
+# Record commands run from the repository root. Recordings are read from tmp/appmap
+# (appmap.yml at the root).
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  # Discourse runs examples in random order. A fixed order keeps the first-touch work
+  # (schema cache loads, warm caches) on the same example every run.
+  args: --order defined
+  # The tests need PostgreSQL and Redis. PGHOST/PGPORT/PGUSER/PGPASSWORD name the
+  # database account, RAILS_DB the test database, LOAD_PLUGINS=0 leaves the bundled
+  # plugins out of the boot.
+  record_env:
+    RAILS_ENV: test
+    LOAD_PLUGINS: "0"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # The engine sets APPMAP=true, which turns on request recording as well as rspec
+    # recording and records every request twice. Only the rspec recordings are wanted.
+    APPMAP_RECORD_REQUESTS: "false"
+
+entries:
+  - feature: topic view
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "#show shows a topic correctly"
+    appmap_path: rspec/TopicsController_show_shows_a_topic_correctly.appmap.json
+    summary: >-
+      An anonymous reader loads a topic as JSON. GET /t/:slug/:id.json.
+  - feature: topic view
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "#show correctly renders canonicals"
+    appmap_path: rspec/TopicsController_show_correctly_renders_canonicals.appmap.json
+    summary: >-
+      The HTML topic page for a crawler, with canonical links. GET /t/:slug/:id.
+  - feature: topic view
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "#show uses viewer-visible post count when deciding the last valid page (whispers)"
+    appmap_path: rspec/TopicsController_show_uses_viewer-visible_post_count_when_deciding_the_last_valid_page_whispers.appmap.json
+    summary: >-
+      A topic with a whisper, read anonymously and as an admin. Whisper visibility
+      decides the page count. GET /t/:slug/:id.json?page=2.
+  - feature: topic view
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "#feed renders rss of the topic"
+    appmap_path: rspec/TopicsController_feed_renders_rss_of_the_topic.appmap.json
+    summary: >-
+      The topic RSS feed. GET /t/:slug/:id.rss.
+  - feature: topic list
+    test_file: spec/requests/list_controller_spec.rb
+    test_name: "returns 200 for legit requests"
+    appmap_path: rspec/ListController_index_returns_200_for_legit_requests.appmap.json
+    summary: >-
+      The latest topic list in JSON and HTML. GET /latest.
+  - feature: topic list
+    test_file: spec/requests/list_controller_spec.rb
+    test_name: "does not show hidden tags"
+    appmap_path: rspec/ListController_index_with_topics_with_tags_does_not_show_hidden_tags.appmap.json
+    summary: >-
+      The latest list for a reader who cannot see hidden tags. GET /latest.json.
+  - feature: topic list
+    test_file: spec/requests/list_controller_spec.rb
+    test_name: "returns nothing from topic list on homepage for login required"
+    appmap_path: rspec/ListController_index_when_login_required_returns_nothing_from_topic_list_on_homepage_for_login_required.appmap.json
+    summary: >-
+      The homepage list on a login-required site, anonymous. GET /.
+  - feature: topic list
+    test_file: spec/requests/tags_controller_spec.rb
+    test_name: "#show returns the requested tag in the topic list"
+    appmap_path: rspec/TagsController_show_returns_the_requested_tag_in_the_topic_list.appmap.json
+    summary: >-
+      The topic list filtered by a tag. GET /tag/:name.
+  - feature: topic list
+    test_file: spec/requests/categories_controller_spec.rb
+    test_name: "properly preloads topic list"
+    appmap_path: rspec/CategoriesController_index_properly_preloads_topic_list.appmap.json
+    summary: >-
+      The categories page with its preloaded topic list. GET /categories.

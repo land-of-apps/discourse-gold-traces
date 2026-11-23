@@ -1,0 +1,21 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (1 AppMap(s))...
+Archiving head (1 AppMap(s))...
+Comparing...
+Base: appmap-md-head = 532801f45df goldtrace: appmap setup, manifest, baseline and whisper probe on HEAD, recording /tmp/md-probe-head/Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_JSON_topic_view_and_the_JSON_post_permalink.appmap.json
+Head: appmap-md-head = 532801f45df goldtrace: appmap setup, manifest, baseline and whisper probe on HEAD, recording /tmp/md-probe-head/Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_Markdown_topic_view.appmap.json
+
+Traces: 1 changed, 0 new, 0 removed.
+  changed  adhoc/admin outside the whisper group, JSON view against Markdown view, both HEAD
+           3734 of 4028 nodes: 30 added, 3600 removed, 104 changed, 0 moved  (diff/adhoc/admin outside the whisper group, JSON view against Markdown view, both HEAD.diff.sequence.json)
+           labels:  security.authorization, site.archived
+           text:    text/adhoc/admin outside the whisper group, JSON view against Markdown view, both HEAD.diff.txt
+Moved blocks: shown as removed plus added (AppMap CLI 3.203.0; 3.204.0 or later reports a move).
+Test failures recorded: 1.
+
+Command:       node /home/ubuntu/skills-release/appmap-review/assets/review.mjs compare --base-appmap /tmp/md-probe-head/Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_JSON_topic_view_and_the_JSON_post_permalink.appmap.json --head-appmap /tmp/md-probe-head/Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_Markdown_topic_view.appmap.json --name "admin outside the whisper group, JSON view against Markdown view, both HEAD" --base appmap-md-head --head appmap-md-head --workspace /tmp/appmap-review-fmt
+Run in:        /home/ubuntu/work/discourse-md-head
+Change report: /tmp/appmap-review-fmt/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review-fmt/out/report/diff
+Diff text:     /tmp/appmap-review-fmt/out/report/text
+Source diff:   git diff 532801f45df..532801f45df

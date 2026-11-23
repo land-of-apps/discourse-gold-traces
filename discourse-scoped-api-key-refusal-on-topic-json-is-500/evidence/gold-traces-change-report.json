@@ -1,0 +1,661 @@
+{
+  "testFailures": [],
+  "newAppMaps": [],
+  "removedAppMaps": [],
+  "changedAppMaps": [
+    {
+      "appmap": "rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters",
+      "sequenceDiagramDiff": "rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters.diff.sequence.json"
+    }
+  ],
+  "sequenceDiagramDiff": {
+    "2 times: added function call `models.restrictable_parameters`": [
+      "rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters"
+    ]
+  },
+  "appMapMetadata": {
+    "base": {
+      "rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "Admin::ApiController #create when logged in as an admin Scopes creates an scope with allowed parameters",
+        "source_location": "spec/requests/admin/api_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/api_keys_allows_parameters_on_ics_routes": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "api keys allows parameters on ics routes",
+        "source_location": "spec/integration/api_keys_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/api_keys_does_not_allow_overloaded_requests_to_bypass_granular_API_key_scopes": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "api keys does not allow overloaded requests to bypass granular API key scopes",
+        "source_location": "spec/integration/api_keys_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/api_keys_works_in_headers": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "api keys works in headers",
+        "source_location": "spec/integration/api_keys_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_change_post_owners_changing_ownership_with_API_key_allows_changing_ownership_with_change_owner_scope": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #change_post_owners changing ownership with API key allows changing ownership with change_owner scope",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_change_post_owners_changing_ownership_with_API_key_denies_access_without_change_owner_scope": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #change_post_owners changing ownership with API key denies access without change_owner scope",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_status_with_API_key_when_key_scope_has_restricted_params_fails_to_update_topic_status_in_an_unpermitted_category": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #status with API key when key scope has restricted params fails to update topic status in an unpermitted category",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_status_with_API_key_when_key_scope_has_restricted_params_updates_topic_status_in_a_permitted_category": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #status with API key when key scope has restricted params updates topic status in a permitted category",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    },
+    "head": {
+      "rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-head",
+          "commit": "8a02a2cc9d62d8177b0196bd28df407084e33bb5"
+        },
+        "name": "Admin::ApiController #create when logged in as an admin Scopes creates an scope with allowed parameters",
+        "source_location": "spec/requests/admin/api_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/api_keys_allows_parameters_on_ics_routes": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "api keys allows parameters on ics routes",
+        "source_location": "spec/integration/api_keys_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/api_keys_does_not_allow_overloaded_requests_to_bypass_granular_API_key_scopes": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "api keys does not allow overloaded requests to bypass granular API key scopes",
+        "source_location": "spec/integration/api_keys_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/api_keys_works_in_headers": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "api keys works in headers",
+        "source_location": "spec/integration/api_keys_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_change_post_owners_changing_ownership_with_API_key_allows_changing_ownership_with_change_owner_scope": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #change_post_owners changing ownership with API key allows changing ownership with change_owner scope",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_change_post_owners_changing_ownership_with_API_key_denies_access_without_change_owner_scope": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #change_post_owners changing ownership with API key denies access without change_owner scope",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_status_with_API_key_when_key_scope_has_restricted_params_fails_to_update_topic_status_in_an_unpermitted_category": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #status with API key when key scope has restricted params fails to update topic status in an unpermitted category",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/TopicsController_status_with_API_key_when_key_scope_has_restricted_params_updates_topic_status_in_a_permitted_category": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.1.3.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-apikey-base",
+          "commit": "f0612a5043c32bfd56fe8170fad41d018b2596fc"
+        },
+        "name": "TopicsController #status with API key when key scope has restricted params updates topic status in a permitted category",
+        "source_location": "spec/requests/topics_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    }
+  },
+  "findingDiff": {
+    "new": [],
+    "resolved": []
+  },
+  "sqlDiff": {
+    "newQueries": [],
+    "removedQueries": [],
+    "newTables": [],
+    "removedTables": []
+  },
+  "apiDiff": {
+    "breakingDifferencesFound": false,
+    "nonBreakingDifferences": [],
+    "unclassifiedDifferences": []
+  }
+}

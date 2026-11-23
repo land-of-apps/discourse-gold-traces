@@ -1,0 +1,19 @@
+== block_if_archived
+       ArchivedSiteMixin#block_if_archived
+  creates category with description containing markdown  (spec/requests/categories_controller_spec.rb)
+       ArchivedSiteMixin#block_if_archived
+6 of 11 baseline(s) run a code object matching 'block_if_archived'.
+== perform_unsubscribe
+No baseline runs a code object matching 'perform_unsubscribe' (11 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== PostCreator#create
+  with api allows to create posts in import_mode  (spec/requests/posts_controller_spec.rb)
+       PostCreator#create, PostCreator#create_embedded_topic
+1 of 11 baseline(s) run a code object matching 'PostCreator#create'.
+== InviteRedeemer#redeem
+  #perform_accept_invitation with an email invite redeems the invite  (spec/requests/invites_controller_spec.rb)
+       InviteRedeemer#redeem
+1 of 11 baseline(s) run a code object matching 'InviteRedeemer#redeem'.
+== SiteSettingsController#update
+  #update when logged in as an admin sets the value when the param is present  (spec/requests/admin/site_settings_controller_spec.rb)
+       Admin::SiteSettingsController#update
+1 of 11 baseline(s) run a code object matching 'SiteSettingsController#update'.

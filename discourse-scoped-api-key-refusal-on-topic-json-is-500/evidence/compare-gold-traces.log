@@ -1,0 +1,22 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (8 AppMap(s))...
+Archiving head (8 AppMap(s))...
+Comparing...
+Base: appmap-apikey-base = aaecfe79c0a goldtrace: api key scope baseline (8 traces) (8 gold traces)
+Head: appmap-apikey-head = 7a998e96da4 goldtrace: api key scope baseline recorded on HEAD (8 gold traces)
+
+Traces: 1 changed, 0 new, 0 removed.
+  changed  rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters
+           2 of 160 nodes: 2 added, 0 removed, 0 changed, 0 moved  (diff/rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters.diff.sequence.json)
+           text:    text/rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters.diff.txt
+Moved blocks: shown as removed plus added (AppMap CLI 3.203.0; 3.204.0 or later reports a move).
+SQL: 0 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Command:       node /home/ubuntu/skills-release/appmap-review/assets/review.mjs compare --base appmap-apikey-base --head appmap-apikey-head --dir gold_traces
+Run in:        /home/ubuntu/work/discourse-apikey-head
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Diff text:     /tmp/appmap-review/out/report/text
+Source diff:   git diff aaecfe79c0a..7a998e96da4

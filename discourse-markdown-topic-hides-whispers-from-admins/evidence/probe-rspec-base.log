@@ -1,0 +1,26 @@
+
+Markdown topic view whisper visibility
+  as an admin outside the whisper group
+    shows the whisper in the JSON topic view and the JSON post permalink
+    shows the whisper in the Markdown topic view (PENDING: no markdown endpoint on this revision)
+    answers the Markdown permalink of the whisper (PENDING: no markdown endpoint on this revision)
+  as a member of the whisper group
+    shows the whisper in both views (PENDING: no markdown endpoint on this revision)
+
+Pending: (Failures listed here are expected and do not affect your suite's status)
+
+  1) Markdown topic view whisper visibility as an admin outside the whisper group shows the whisper in the Markdown topic view
+     # no markdown endpoint on this revision
+     # 
+
+  2) Markdown topic view whisper visibility as an admin outside the whisper group answers the Markdown permalink of the whisper
+     # no markdown endpoint on this revision
+     # 
+
+  3) Markdown topic view whisper visibility as a member of the whisper group shows the whisper in both views
+     # no markdown endpoint on this revision
+     # 
+
+Finished in 9.89 seconds (files took 11.11 seconds to load)
+4 examples, 0 failures, 3 pending
+

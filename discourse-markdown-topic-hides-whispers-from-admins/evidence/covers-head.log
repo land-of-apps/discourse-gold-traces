@@ -1,0 +1,24 @@
+== covers MarkdownEndpoint
+No baseline runs a code object matching 'MarkdownEndpoint' (9 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== covers TopicRenderer
+No baseline runs a code object matching 'TopicRenderer' (9 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== covers ListRenderer
+No baseline runs a code object matching 'ListRenderer' (9 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== covers whisperer
+  #show shows a topic correctly  (spec/requests/topics_controller_spec.rb)
+       Guardian#is_whisperer?
+  #show correctly renders canonicals  (spec/requests/topics_controller_spec.rb)
+       Guardian#is_whisperer?
+  #show uses viewer-visible post count when deciding the last valid page (whispers)  (spec/requests/topics_controller_spec.rb)
+       Guardian#is_whisperer?, Roleable#whisperer?
+  returns 200 for legit requests  (spec/requests/list_controller_spec.rb)
+       Guardian#is_whisperer?
+== covers visible_post_types
+  #show shows a topic correctly  (spec/requests/topics_controller_spec.rb)
+       Topic.visible_post_types
+  #show correctly renders canonicals  (spec/requests/topics_controller_spec.rb)
+       Topic.visible_post_types
+  #show uses viewer-visible post count when deciding the last valid page (whispers)  (spec/requests/topics_controller_spec.rb)
+       Topic.visible_post_types
+  #feed renders rss of the topic  (spec/requests/topics_controller_spec.rb)
+       Topic.visible_post_types

@@ -1,0 +1,29 @@
+== params_allowed
+No baseline runs a code object matching 'params_allowed' (8 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== path_params_from_request
+No baseline runs a code object matching 'path_params_from_request' (8 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.
+== ApiKeyScope#permits
+       ApiKeyScope#permits?
+  updates topic status in a permitted category  (spec/requests/topics_controller_spec.rb)
+       ApiKeyScope#permits?
+5 of 8 baseline(s) run a code object matching 'ApiKeyScope#permits'.
+== scope_mappings
+       ApiKeyScope.scope_mappings, DiscoursePluginRegistry._raw_api_key_scope_mappings
+  creates an scope with allowed parameters  (spec/requests/admin/api_controller_spec.rb)
+       ApiKeyScope.scope_mappings, DiscoursePluginRegistry._raw_api_key_scope_mappings
+6 of 8 baseline(s) run a code object matching 'scope_mappings'.
+== restrictable_parameters
+  creates an scope with allowed parameters  (spec/requests/admin/api_controller_spec.rb)
+       ApiKeyScope.restrictable_parameters
+1 of 8 baseline(s) run a code object matching 'restrictable_parameters'.
+== ApiKeyScopeSerializer
+  creates an scope with allowed parameters  (spec/requests/admin/api_controller_spec.rb)
+       ApiKeyScopeSerializer#action, ApiKeyScopeSerializer#key, ApiKeyScopeSerializer#parameters, ApiKeyScopeSerializer#urls
+1 of 8 baseline(s) run a code object matching 'ApiKeyScopeSerializer'.
+== ApplicationController#rescue_discourse_actions
+       ApplicationController#rescue_discourse_actions
+  fails to update topic status in an unpermitted category  (spec/requests/topics_controller_spec.rb)
+       ApplicationController#rescue_discourse_actions
+3 of 8 baseline(s) run a code object matching 'ApplicationController#rescue_discourse_actions'.
+== build_not_found_page
+No baseline runs a code object matching 'build_not_found_page' (8 searched). Either nothing runs it, or the recordings spell it differently: try a shorter name, such as the class alone.

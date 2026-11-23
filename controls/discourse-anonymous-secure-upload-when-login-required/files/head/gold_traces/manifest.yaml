@@ -1,0 +1,100 @@
+# Gold traces manifest for Discourse, managed by the appmap-gold-traces skill.
+# Record commands run from the repository root. Recordings are read from tmp/appmap
+# (appmap.yml at the root).
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  # Discourse runs examples in random order. A fixed order keeps the first-touch work
+  # (schema cache loads, warm caches) on the same example every run.
+  args: --order defined
+  # The tests need PostgreSQL and Redis. PGHOST/PGUSER/PGPASSWORD name the database
+  # account, LOAD_PLUGINS=0 leaves the bundled plugins out of the boot.
+  record_env:
+    RAILS_ENV: test
+    LOAD_PLUGINS: "0"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # The engine sets APPMAP=true, which turns on request recording as well as rspec
+    # recording and records every request twice. Only the rspec recordings are wanted.
+    APPMAP_RECORD_REQUESTS: "false"
+
+entries:
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "should return 404 for anonymous requests requests"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_should_return_404_for_anonymous_requests_requests.appmap.json
+    summary: >-
+      An anonymous visitor asks for a secure upload that has no access control post. Refused with 404 before any signed URL is built.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "s3 store should return signed url for legitimate request"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_should_return_signed_url_for_legitimate_request.appmap.json
+    summary: >-
+      A signed in user asks for a secure upload that has no access control post and is redirected to a signed S3 URL. The happy path.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the upload cannot be found from the URL returns a 404"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_upload_cannot_be_found_from_the_URL_returns_a_404.appmap.json
+    summary: >-
+      A signed in user asks for a secure upload whose sha1 matches nothing. 404.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the user is anon should return signed url for public posts"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_access_control_post_id_has_been_set_for_the_upload_when_the_user_is_anon_should_return_signed_url_for_public_posts.appmap.json
+    summary: >-
+      An anonymous visitor asks for a secure upload attached to a public post and is redirected to a signed S3 URL. The anonymous read path that any login gate must close.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the user is anon should return 403 for deleted posts"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_access_control_post_id_has_been_set_for_the_upload_when_the_user_is_anon_should_return_403_for_deleted_posts.appmap.json
+    summary: >-
+      An anonymous visitor asks for a secure upload attached to a deleted post. Guardian#can_see? refuses, 403.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the user is anon when the user does not have access to the post via guardian returns a 403"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_access_control_post_id_has_been_set_for_the_upload_when_the_user_is_anon_when_the_user_does_not_have_access_to_the_post_via_guardian_returns_a_403.appmap.json
+    summary: >-
+      An anonymous visitor asks for a secure upload attached to a post in a private category. Guardian#can_see? refuses, 403.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the user is logged in when the user does not have access to the post via guardian returns a 403"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_access_control_post_id_has_been_set_for_the_upload_when_the_user_is_logged_in_when_the_user_does_not_have_access_to_the_post_via_guardian_returns_a_403.appmap.json
+    summary: >-
+      A signed in user without access to the post's category is refused, 403.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the user is logged in when the user has access to the post via guardian should return signed url for legitimate request"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_access_control_post_id_has_been_set_for_the_upload_when_the_user_is_logged_in_when_the_user_has_access_to_the_post_via_guardian_should_return_signed_url_for_legitimate_request.appmap.json
+    summary: >-
+      A signed in user with access to the post is redirected to a signed S3 URL.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "when the upload is an attachment file redirects to the signed_url_for_path"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_upload_is_an_attachment_file_redirects_to_the_signed_url_for_path.appmap.json
+    summary: >-
+      A signed in user downloads a secure attachment. The attachment branch of the same handler.
+  - feature: secure uploads
+    test_file: spec/requests/uploads_controller_spec.rb
+    test_name: "prevent_anons_from_downloading_files setting is enabled and the user is anon returns a 404"
+    appmap_path: rspec/UploadsController_show_secure_s3_store_when_the_upload_is_an_attachment_file_when_the_prevent_anons_from_downloading_files_setting_is_enabled_and_the_user_is_anon_returns_a_404.appmap.json
+    summary: >-
+      An anonymous visitor asks for a secure attachment while anonymous downloads are disabled. 404. The one existing test of a site wide setting gating anonymous access to a secure upload.
+  - feature: secure uploads, login required (probe)
+    test_file: spec/requests/goldtrace_secure_uploads_probe_spec.rb
+    test_name: "anonymous visitor, login not required: signed URL is issued (control)"
+    appmap_path: rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_not_required_signed_URL_is_issued_control.appmap.json
+    summary: >-
+      Control. Login is not required and an anonymous visitor asks for a secure upload on a public post. A signed URL is issued, 302.
+  - feature: secure uploads, login required (probe)
+    test_file: spec/requests/goldtrace_secure_uploads_probe_spec.rb
+    test_name: "anonymous visitor, login required: no signed URL, request is refused"
+    appmap_path: rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json
+    summary: >-
+      The probe. Login is required and an anonymous visitor asks for the same secure upload. The invariant is that no signed URL is handed out. Fails on BASE (302 with a signed URL), passes on HEAD (403).
+  - feature: secure uploads, login required (probe)
+    test_file: spec/requests/goldtrace_secure_uploads_probe_spec.rb
+    test_name: "member, login required, public post: signed URL is issued (control)"
+    appmap_path: rspec/secure_upload_access_by_an_anonymous_visitor_member_login_required_public_post_signed_URL_is_issued_control.appmap.json
+    summary: >-
+      Control. Login is required and a signed in member asks for the same secure upload. A signed URL is issued, 302, so the fix must not refuse members.

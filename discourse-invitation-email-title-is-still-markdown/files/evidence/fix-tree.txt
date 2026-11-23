@@ -1,0 +1,138 @@
+== UserNotifications_invitation_email_with_Markdown_in_the_topic_title_does_not_fetch_a_remote_image_named_in_the_title.appmap.json
+PrettyText.cook
+  PrettyText.markdown
+    <- String <v838>
+  <- String <v838>
+PrettyText.cook
+  PrettyText.markdown
+    <- String <v838>
+  <- String <v838>
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+PrettyText.cook
+  PrettyText.markdown
+    <- String 
+  <- String 
+SQL SELECT ? AS one FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."archetype" = ? AND "topics"."id" = ? LIMIT ? 
+SQL SELECT ? AS one FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? AND "topics"."archetype" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+Email::Renderer#html
+  UserNotifications#user_invited_to_private_message
+    UserNotifications#notification_email
+      UserNotifications#send_notification_email
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+        Emoji.gsub_emoji_to_unicode
+          <- String <v894>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v1202>
+          <- String <v1205>
+        Emoji.gsub_emoji_to_unicode
+          <- String <v894>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v1264>
+          <- String <v1264>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v1268>
+          <- String <v1268>
+        <- Mail::Message <v1294>
+      <- Mail::Message <v1294>
+    <- Mail::Message <v1294>
+  <- String <v1341>
+== UserNotifications_invitation_email_with_Markdown_in_the_topic_title_keeps_HTML_in_the_title_as_text.appmap.json
+PrettyText.cook
+  PrettyText.markdown
+    <- String <v9576>
+  <- String <v9576>
+PrettyText.cook
+  PrettyText.markdown
+    <- String <v9576>
+  <- String <v9576>
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+PrettyText.cook
+  PrettyText.markdown
+    <- String 
+  <- String 
+SQL SELECT ? AS one FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."archetype" = ? AND "topics"."id" = ? LIMIT ? 
+SQL SELECT ? AS one FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? AND "topics"."archetype" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+Email::Renderer#html
+  UserNotifications#user_invited_to_private_message
+    UserNotifications#notification_email
+      UserNotifications#send_notification_email
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+        Emoji.gsub_emoji_to_unicode
+          <- String <v9632>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v9952>
+          <- String <v9955>
+        Emoji.gsub_emoji_to_unicode
+          <- String <v9632>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v10015>
+          <- String <v10015>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v10019>
+          <- String <v10019>
+        <- Mail::Message <v10045>
+      <- Mail::Message <v10045>
+    <- Mail::Message <v10045>
+  <- String <v10092>
+== UserNotifications_invitation_email_with_Markdown_in_the_topic_title_links_only_to_the_topic_when_the_title_closes_the_Markdown_link_early.appmap.json
+PrettyText.cook
+  PrettyText.markdown
+    <- String <v839>
+  <- String <v839>
+PrettyText.cook
+  PrettyText.markdown
+    <- String <v839>
+  <- String <v839>
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+PrettyText.cook
+  PrettyText.markdown
+    <- String 
+  <- String 
+SQL SELECT ? AS one FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."archetype" = ? AND "topics"."id" = ? LIMIT ? 
+SQL SELECT ? AS one FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? AND "topics"."archetype" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = ? LIMIT ? 
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+Email::Renderer#html
+  UserNotifications#user_invited_to_private_message
+    UserNotifications#notification_email
+      UserNotifications#send_notification_email
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS ? AND "topics"."id" = ? LIMIT ? 
+        Emoji.gsub_emoji_to_unicode
+          <- String <v895>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v1203>
+          <- String <v1206>
+        Emoji.gsub_emoji_to_unicode
+          <- String <v895>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v1265>
+          <- String <v1265>
+        PrettyText.cook
+          PrettyText.markdown
+            <- String <v1269>
+          <- String <v1269>
+        <- Mail::Message <v1295>
+      <- Mail::Message <v1295>
+    <- Mail::Message <v1295>
+  <- String <v1342>

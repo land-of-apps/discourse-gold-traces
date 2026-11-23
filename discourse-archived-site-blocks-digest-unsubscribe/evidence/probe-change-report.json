@@ -1,0 +1,108 @@
+{
+  "testFailures": [
+    {
+      "appmap": "adhoc/one-click unsubscribe, site frozen",
+      "name": "one-click unsubscribe from a digest site frozen: the digest is still built and its unsubscribe URL still answers",
+      "testLocation": "spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb",
+      "failureMessage": "\nexpected: 302\n     got: 503\n\n(compared using ==)\n",
+      "failureLocation": "spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb:51"
+    }
+  ],
+  "newAppMaps": [],
+  "removedAppMaps": [],
+  "changedAppMaps": [
+    {
+      "appmap": "adhoc/one-click unsubscribe, site frozen",
+      "sequenceDiagramDiff": "adhoc/one-click unsubscribe, site frozen.diff.sequence.json"
+    }
+  ],
+  "sequenceDiagramDiff": {
+    "changed HTTP server request `POST /email/unsubscribe/{key}` to return 503 instead of 302\n  changed function call `controllers#ensure_dont_cache_page` to return exception! instead of integer\n    changed function call `controllers#with_resolved_locale` to return exception! instead of integer\n      changed function call `lib#requires_login_arg` to function call `lib#block_if_archived` and changed to return exception! instead of void\n      added function call `freedom_patches.locale=`\n      removed function call `controllers#login_method`\n      removed function call `controllers#perform_unsubscribe`\n      removed function call `lib#ensure_vary_header`\n      removed function call `controllers#conditionally_allow_site_embedding`\n      removed function call `controllers#perform_refresh_session`\n      removed function call `lib#add_readonly_header`\n    changed function call `controllers#user` to function call `controllers#dont_cache_page`\n      changed function call `controllers#mobile_device?` to function call `controllers#bfcache_compatibility_mode?`\n    changed function call `controllers#set_crawler_header` to function call `controllers#set_current_user_header_for_logs`\n    removed function call `controllers#dont_cache_page`\n      removed function call `controllers#bfcache_compatibility_mode?`\n    removed function call `controllers#set_current_user_header_for_logs`\n  changed function call `views.use_crawler_layout?` to function call `views.render`\n    removed function call `lib.crawler_layout_request?`\n    added function call `freedom_patches.t`\n      added function call `freedom_patches.overrides_by_locale`\n      added function call `freedom_patches.translate_no_override`\n3 times:     added function call `views.render`\n      added function call `lib.git_version`\n2 times:       added function call `models.site_favicon_url`\n      added function call `models.site_apple_touch_icon_url`\n      added function call `lib.absolute`\n      added SQL `SELECT 1 AS one FROM \"color_schemes\" WHERE \"color_schemes\".\"remote_copy\" = FALSE AND \"color_schemes\".\"id\" IS NULL AND \"color_schemes\".\"user_selectable\" = TRUE LIMIT 1 /*action='perform_unsubscribe',application='Discourse',controller='email',request_path='%2Femail%2Funsubscribe%2F04f84fb3c3095adc49cca68146f71d7e6ffbe5153e054a0fac72c3c096da795e',thread_id='4880'*/`\n9 times:       added loop\n4 times:       added SQL `SELECT 1 AS one FROM \"color_schemes\" WHERE \"color_schemes\".\"remote_copy\" = FALSE AND \"color_schemes\".\"id\" IS NULL AND \"color_schemes\".\"user_selectable\" = TRUE LIMIT 1`\n      added SQL `SELECT \"themes\".* FROM \"themes\" WHERE \"themes\".\"id\" = -1 LIMIT 1`\n      added function call `freedom_patches.disallow_raw_sql!`\n      added SQL `SELECT \"themes\".\"color_scheme_id\" FROM \"themes\" WHERE \"themes\".\"id\" = -1 LIMIT 1 /*action='perform_unsubscribe',application='Discourse',controller='email',request_path='%2Femail%2Funsubscribe%2F04f84fb3c3095adc49cca68146f71d7e6ffbe5153e054a0fac72c3c096da795e',thread_id='4880'*/`\n2 times:       added function call `models.hex_for_name`\n2 times:       added function call `lib.base_path`\n      added function call `lib#canonical_link_tag`\n2 times:       added function call `lib#can_search?`\n3 times:       added function call `models.transform_ids`\n2 times:       added function call `stylesheet#color_scheme_stylesheet_link_tag_href`\n      added function call `stylesheet#stylesheet_link_tag`\n      added function call `lib.find_plugin_css_assets`\n2 times:     added function call `lib.mobile_device?`\n3 times:     added function call `lib.nonce_placeholder`\n2 times:     added function call `models.lookup_field`\n2 times:       added function call `models.theme_field_values`\n3 times:     added function call `lib.build_html`\n    added function call `models.use_s3?`\n      added function call `lib.build_html`\n3 times:       added function call `lib#path`\n2 times:       added function call `lib.mobile_device?`\n      added function call `models.site_logo_url`\n2 times:       added function call `freedom_patches.t`\n      added function call `lib.raw_svg`\n    added loop\n      added function call `lib.nonce_placeholder`\n      added function call `models.lookup_field`": [
+      "adhoc/one-click unsubscribe, site frozen"
+    ]
+  },
+  "appMapMetadata": {
+    "base": {
+      "adhoc/one-click unsubscribe, site frozen": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "37a71cbaeb471fd21d9ad98f45565c1cb1bc71e8"
+        },
+        "name": "one-click unsubscribe from a digest site frozen: the digest is still built and its unsubscribe URL still answers",
+        "source_location": "spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded"
+      }
+    },
+    "head": {
+      "adhoc/one-click unsubscribe, site frozen": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "f1af42146fd111e08015319ec7b48114c1377298"
+        },
+        "name": "one-click unsubscribe from a digest site frozen: the digest is still built and its unsubscribe URL still answers",
+        "source_location": "spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "failed",
+        "test_failure": {
+          "message": "\nexpected: 302\n     got: 503\n\n(compared using ==)\n",
+          "location": "spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb:51"
+        },
+        "exception": {
+          "class": "RSpec::Expectations::ExpectationNotMetError",
+          "message": "\nexpected: 302\n     got: 503\n\n(compared using ==)\n"
+        }
+      }
+    }
+  }
+}

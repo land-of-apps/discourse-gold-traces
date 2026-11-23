@@ -1,0 +1,21 @@
+.F.
+
+Failures:
+
+  1) one-click unsubscribe from a digest site frozen: the digest is still built and its unsubscribe URL still answers
+     Failure/Error: expect(response.status).to eq(302)
+
+       expected: 302
+            got: 503
+
+       (compared using ==)
+     # ./spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb:51:in 'block (2 levels) in <main>'
+     # ./spec/support/discourse_event_helper.rb:42:in 'block (2 levels) in <main>'
+
+Finished in 7.37 seconds (files took 10.68 seconds to load)
+3 examples, 1 failure
+
+Failed examples:
+
+rspec ./spec/requests/goldtrace_archived_unsubscribe_probe_spec.rb[1:2] # one-click unsubscribe from a digest site frozen: the digest is still built and its unsubscribe URL still answers
+

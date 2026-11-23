@@ -1,0 +1,37 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (9 AppMap(s))...
+Archiving head (9 AppMap(s))...
+Comparing...
+Base: appmap-base = c4a6b9ccf8a goldtrace: appmap setup, manifest, baseline and whisper probe on BASE (9 gold traces)
+Head: appmap-head = 532801f45df goldtrace: appmap setup, manifest, baseline and whisper probe on HEAD (9 gold traces)
+
+Traces: 6 changed, 0 new, 0 removed.
+  changed  rspec/CategoriesController_index_properly_preloads_topic_list
+           4 of 3013 nodes: 4 added, 0 removed, 0 changed, 0 moved  (diff/rspec/CategoriesController_index_properly_preloads_topic_list.diff.sequence.json)
+           text:    text/rspec/CategoriesController_index_properly_preloads_topic_list.diff.txt
+  changed  rspec/ListController_index_returns_200_for_legit_requests
+           16 of 6023 nodes: 16 added, 0 removed, 0 changed, 0 moved  (diff/rspec/ListController_index_returns_200_for_legit_requests.diff.sequence.json)
+           text:    text/rspec/ListController_index_returns_200_for_legit_requests.diff.txt
+  changed  rspec/ListController_index_when_login_required_returns_nothing_from_topic_list_on_homepage_for_login_required
+           4 of 649 nodes: 4 added, 0 removed, 0 changed, 0 moved  (diff/rspec/ListController_index_when_login_required_returns_nothing_from_topic_list_on_homepage_for_login_required.diff.sequence.json)
+           text:    text/rspec/ListController_index_when_login_required_returns_nothing_from_topic_list_on_homepage_for_login_required.diff.txt
+  changed  rspec/ListController_index_with_topics_with_tags_does_not_show_hidden_tags
+           4 of 1907 nodes: 4 added, 0 removed, 0 changed, 0 moved  (diff/rspec/ListController_index_with_topics_with_tags_does_not_show_hidden_tags.diff.sequence.json)
+           text:    text/rspec/ListController_index_with_topics_with_tags_does_not_show_hidden_tags.diff.txt
+  changed  rspec/TopicsController_feed_renders_rss_of_the_topic
+           1 of 200 nodes: 1 added, 0 removed, 0 changed, 0 moved  (diff/rspec/TopicsController_feed_renders_rss_of_the_topic.diff.sequence.json)
+           text:    text/rspec/TopicsController_feed_renders_rss_of_the_topic.diff.txt
+  changed  rspec/TopicsController_show_correctly_renders_canonicals
+           4 of 3538 nodes: 4 added, 0 removed, 0 changed, 0 moved  (diff/rspec/TopicsController_show_correctly_renders_canonicals.diff.sequence.json)
+           text:    text/rspec/TopicsController_show_correctly_renders_canonicals.diff.txt
+Moved blocks: shown as removed plus added (AppMap CLI 3.203.0; 3.204.0 or later reports a move).
+SQL: 0 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Command:       node /home/ubuntu/skills-release/appmap-review/assets/review.mjs compare --base appmap-base --head appmap-head --dir gold_traces
+Run in:        /home/ubuntu/work/discourse-md-head
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Diff text:     /tmp/appmap-review/out/report/text
+Source diff:   git diff c4a6b9ccf8a..532801f45df

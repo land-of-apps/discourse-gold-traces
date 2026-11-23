@@ -1,0 +1,7 @@
+== 2026-09-22T00:50:29Z HEAD 2b08f13114f ruby ruby 3.4.10 (2026-06-30 revision 2b0b7728dc) +PRISM [x86_64-linux] node v22.23.2 pnpm 10.34.5 magick Version: ImageMagick 7.1.2-31 Q16-HDRI x86_64 8309dc92a:20260903 https://imagemagick.org
+== bin/rspec spec/requests/markdown_endpoints_spec.rb (project's own tests, real PostgreSQL 16 + Redis 7, no AppMap)
+Finished in 11.87 seconds (files took 1.22 seconds to load)
+38 examples, 0 failures
+== bin/rails s, one real request
+GET /srv/status -> 200
+GET /latest.json -> 200

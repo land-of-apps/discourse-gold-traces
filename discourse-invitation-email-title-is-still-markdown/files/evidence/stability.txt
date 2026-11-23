@@ -1,0 +1,6 @@
+Event counts per sanitized recording, two runs each side (run 1 / run 2), 6 Oct 2026:
+HEAD 67bc74d0d83:  does_not_fetch 10820/10820   keeps_HTML 21552/21552   links_only 10830/10830
+fix  68ac1588185:  does_not_fetch 10828/10828   keeps_HTML 21560/21560   links_only 10868/10868
+BASE d4296c5ecf2 (one run): does_not_fetch 10818  keeps_HTML 21550  links_only 10828
+The first BASE recording (discarded) was made before the pretty-text bundle was built in that worktree; every example
+failed with Discourse::Utils::CommandError from PrettyText.v8, which is a rig fault, not a finding. probe-on-base.txt is the rerun.

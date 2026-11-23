@@ -1,0 +1,56 @@
+changed HTTP server request `POST /email/unsubscribe/{key}` to return 503 instead of 302
+  changed function call `controllers#ensure_dont_cache_page` to return exception! instead of integer
+    changed function call `controllers#with_resolved_locale` to return exception! instead of integer
+      changed function call `lib#requires_login_arg` to function call `lib#block_if_archived` and changed to return exception! instead of void
+      added function call `freedom_patches.locale=`
+      removed function call `controllers#login_method`
+      removed function call `controllers#perform_unsubscribe`
+      removed function call `lib#ensure_vary_header`
+      removed function call `controllers#conditionally_allow_site_embedding`
+      removed function call `controllers#perform_refresh_session`
+      removed function call `lib#add_readonly_header`
+    changed function call `controllers#user` to function call `controllers#dont_cache_page`
+      changed function call `controllers#mobile_device?` to function call `controllers#bfcache_compatibility_mode?`
+    changed function call `controllers#set_crawler_header` to function call `controllers#set_current_user_header_for_logs`
+    removed function call `controllers#dont_cache_page`
+      removed function call `controllers#bfcache_compatibility_mode?`
+    removed function call `controllers#set_current_user_header_for_logs`
+  changed function call `views.use_crawler_layout?` to function call `views.render`
+    removed function call `lib.crawler_layout_request?`
+    added function call `freedom_patches.t`
+      added function call `freedom_patches.overrides_by_locale`
+      added function call `freedom_patches.translate_no_override`
+3 times:     added function call `views.render`
+      added function call `lib.git_version`
+2 times:       added function call `models.site_favicon_url`
+      added function call `models.site_apple_touch_icon_url`
+      added function call `lib.absolute`
+      added SQL `SELECT 1 AS one FROM "color_schemes" WHERE "color_schemes"."remote_copy" = FALSE AND "color_schemes"."id" IS NULL AND "color_schemes"."user_selectable" = TRUE LIMIT 1 /*action='perform_unsubscribe',application='Discourse',controller='email',request_path='%2Femail%2Funsubscribe%2F04f84fb3c3095adc49cca68146f71d7e6ffbe5153e054a0fac72c3c096da795e',thread_id='4880'*/`
+9 times:       added loop
+4 times:       added SQL `SELECT 1 AS one FROM "color_schemes" WHERE "color_schemes"."remote_copy" = FALSE AND "color_schemes"."id" IS NULL AND "color_schemes"."user_selectable" = TRUE LIMIT 1`
+      added SQL `SELECT "themes".* FROM "themes" WHERE "themes"."id" = -1 LIMIT 1`
+      added function call `freedom_patches.disallow_raw_sql!`
+      added SQL `SELECT "themes"."color_scheme_id" FROM "themes" WHERE "themes"."id" = -1 LIMIT 1 /*action='perform_unsubscribe',application='Discourse',controller='email',request_path='%2Femail%2Funsubscribe%2F04f84fb3c3095adc49cca68146f71d7e6ffbe5153e054a0fac72c3c096da795e',thread_id='4880'*/`
+2 times:       added function call `models.hex_for_name`
+2 times:       added function call `lib.base_path`
+      added function call `lib#canonical_link_tag`
+2 times:       added function call `lib#can_search?`
+3 times:       added function call `models.transform_ids`
+2 times:       added function call `stylesheet#color_scheme_stylesheet_link_tag_href`
+      added function call `stylesheet#stylesheet_link_tag`
+      added function call `lib.find_plugin_css_assets`
+2 times:     added function call `lib.mobile_device?`
+3 times:     added function call `lib.nonce_placeholder`
+2 times:     added function call `models.lookup_field`
+2 times:       added function call `models.theme_field_values`
+3 times:     added function call `lib.build_html`
+    added function call `models.use_s3?`
+      added function call `lib.build_html`
+3 times:       added function call `lib#path`
+2 times:       added function call `lib.mobile_device?`
+      added function call `models.site_logo_url`
+2 times:       added function call `freedom_patches.t`
+      added function call `lib.raw_svg`
+    added loop
+      added function call `lib.nonce_placeholder`
+      added function call `models.lookup_field`

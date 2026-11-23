@@ -1,0 +1,20 @@
+Archiving base (11 gold trace(s))...
+Archiving head (11 gold trace(s))...
+Comparing...
+Base: appmap-archive-base = 37a71cbaeb4 chore(gold-traces): baseline for login, account creation, content and admin writes (11 gold traces)
+Head: appmap-archive-head = f1af42146fd chore(gold-traces): bless HEAD recordings, archive-mode before_action now on every write (11 gold traces)
+
+Traces: 6 changed, 0 new, 0 removed.
+  changed  rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present  (diff/rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present.diff.sequence.json)
+  changed  rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown  (diff/rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown.diff.sequence.json)
+  changed  rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft  (diff/rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft.diff.sequence.json)
+  changed  rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite  (diff/rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite.diff.sequence.json)
+  changed  rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode  (diff/rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode.diff.sequence.json)
+  changed  rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user  (diff/rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user.diff.sequence.json)
+SQL: 0 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff 37a71cbaeb4..f1af42146fd

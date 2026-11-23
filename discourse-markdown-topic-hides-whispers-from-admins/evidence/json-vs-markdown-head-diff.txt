@@ -1,0 +1,352 @@
+changed HTTP server request `GET /t/{slug}/{topic_id}` to HTTP server request `GET /t/{slug}/{topic_id.:format}`
+  changed function call `markdown_endpoint#requires_login` to function call `markdown_endpoint#matches?` and changed to return boolean instead of object
+  removed SQL `SELECT a.attname FROM pg_index i JOIN pg_attribute a   ON a.attrelid = i.indrelid   AND a.attnum = ANY(i.indkey) WHERE i.indrelid = '"user_visits"'::regclass   AND i.indisprimary ORDER BY array_position(i.indkey, a.attnum)  /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.json',thread_id='5728'*/`
+  added function call `models#anonymous?`
+  added function call `models#needs_required_fields_check?`
+    added function call `models.current`
+      added SQL `SELECT MAX("user_required_fields_versions"."id") FROM "user_required_fields_versions" /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.md',thread_id='5728'*/`
+  removed SQL `SELECT a.attname, format_type(a.atttypid, a.atttypmod),        pg_get_expr(d.adbin, d.adrelid), a.attnotnull, a.atttypid, a.atttypmod,        c.collname, col_description(a.attrelid, a.attnum) AS comment,        attidentity AS identity,        attgenerated as attgenerated   FROM pg_attribute a   LEFT JOIN pg_attrdef d ON a.attrelid = d.adrelid AND a.attnum = d.adnum   LEFT JOIN pg_type t ON a.atttypid = t.oid   LEFT JOIN pg_collation c ON a.attcollation = c.oid AND a.attcollation <> t.typcollation  WHERE a.attrelid = '"topic_tags"'::regclass    AND a.attnum > 0 AND NOT a.attisdropped  ORDER BY a.attnum  /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.json',thread_id='5728'*/`
+  removed SQL `SELECT a.attname FROM pg_index i JOIN pg_attribute a   ON a.attrelid = i.indrelid   AND a.attnum = ANY(i.indkey) WHERE i.indrelid = '"incoming_emails"'::regclass   AND i.indisprimary ORDER BY array_position(i.indkey, a.attnum)  /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.json',thread_id='5728'*/`
+  removed SQL `SELECT a.attname, format_type(a.atttypid, a.atttypmod),        pg_get_expr(d.adbin, d.adrelid), a.attnotnull, a.atttypid, a.atttypmod,        c.collname, col_description(a.attrelid, a.attnum) AS comment,        attidentity AS identity,        attgenerated as attgenerated   FROM pg_attribute a   LEFT JOIN pg_attrdef d ON a.attrelid = d.adrelid AND a.attnum = d.adnum   LEFT JOIN pg_type t ON a.atttypid = t.oid   LEFT JOIN pg_collation c ON a.attcollation = c.oid AND a.attcollation <> t.typcollation  WHERE a.attrelid = '"draft_sequences"'::regclass    AND a.attnum > 0 AND NOT a.attisdropped  ORDER BY a.attnum  /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.json',thread_id='5728'*/`
+  removed function call `lib.clear_handlers!`
+  removed SQL `SELECT a.attname FROM pg_index i JOIN pg_attribute a   ON a.attrelid = i.indrelid   AND a.attnum = ANY(i.indkey) WHERE i.indrelid = '"category_settings"'::regclass   AND i.indisprimary ORDER BY array_position(i.indkey, a.attnum)  /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.json',thread_id='5728'*/`
+  removed function call `lib#canonical_path`
+    removed function call `lib#current_page_path`
+      removed function call `lib#relative_url`
+  removed function call `lib.absolute_without_cdn`
+    removed function call `lib.absolute`
+      removed function call `lib.base_url_no_prefix`
+  removed function call `lib#canonical_url`
+    removed function call `lib.crawler_locale_param_enabled?`
+  removed function call `controllers#use_crawler_layout?`
+    removed function call `lib.crawler_layout_request?`
+  removed function call `lib#next_page`
+    removed function call `lib#last_post`
+  changed function call `lib#last_post` to function call `lib#current_post_number` and changed to return integer instead of Post
+  changed function call `controllers.guardian` to function call `controllers.defer_add_incoming_link` and changed to return void instead of Guardian
+    changed function call `scheduler.user` to function call `scheduler.later` and changed to return void instead of User
+      changed function call `models.render_json_dump` to function call `models.add` and changed to return void instead of string
+  added function call `controllers.defer_track_visit`
+    changed function call `scheduler.post_stream` to function call `scheduler.later` and changed to return void instead of object
+      changed function call `models.posts` to function call `models.track_visit!` and changed to return void instead of array
+      removed function call `serializers#include_stream?`
+2 times:       removed function call `lib#is_mega_topic?`
+      removed function call `lib#filtered_post_ids`
+      removed function call `serializers#include_gaps?`
+      removed function call `lib#gaps`
+  changed function call `models._raw_staff_user_custom_fields` to function call `models.get` and changed to return void instead of array
+  removed function call `lib#highest_post_number`
+    removed SQL `SELECT MAX("posts"."post_number") FROM "posts" WHERE "posts"."topic_id" = 213 AND "posts"."post_type" IN (1, 2, 3, 4) /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213%2F2.json',thread_id='5728'*/`
+2 times:   added loop
+  changed function call `lib#render_json_dump` to function call `lib#user` and changed to return User instead of string
+    removed function call `serializers#include_timeline_lookup?`
+    removed function call `serializers#timeline_lookup`
+2 times:       removed function call `lib#filtered_post_stream`
+      removed function call `lib.build`
+    removed function call `serializers#include_user_badges?`
+      removed function call `serializers#badges_to_include`
+    removed function call `serializers#include_related_messages?`
+      removed function call `lib#related_messages`
+    removed function call `serializers#include_suggested_topics?`
+2 times:       removed function call `lib#suggested_topics`
+2 times:       removed function call `models#topics`
+    removed function call `serializers#suggested_topics`
+    removed function call `serializers#include_suggested_group_name?`
+      removed function call `serializers#include_suggested_topics?`
+      removed function call `models#private_message?`
+    removed function call `concerns#include_tags?`
+2 times:       removed function call `concerns#topic`
+      removed function call `lib#can_see_tags?`
+    removed function call `concerns#tags`
+      removed function call `models#visible_tags`
+      removed function call `models.topic_count_column`
+    removed function call `concerns#include_tags_descriptions?`
+      removed function call `concerns#include_tags?`
+    removed function call `concerns#tags_descriptions`
+    removed function call `concerns#include_fancy_title?`
+2 times:       removed loop
+2 times:       removed function call `models#fancy_title`
+    removed function call `concerns#fancy_title`
+      removed function call `lib.translated_topic_fancy_title`
+    removed function call `concerns#include_fancy_title_localized?`
+    removed function call `concerns#include_locale?`
+    removed function call `serializers#include_featured_link?`
+    removed function call `serializers#include_featured_link_root_domain?`
+    removed function call `models#image_url`
+    removed function call `serializers#include_external_id?`
+    removed function call `serializers#include_visibility_reason_id?`
+    removed function call `serializers#draft`
+    removed function call `serializers#draft_key`
+    removed function call `serializers#draft_sequence`
+    removed function call `serializers#include_posted?`
+3 times:       removed function call `lib#topic_user`
+    removed function call `serializers#unpinned`
+      removed function call `lib.unpinned?`
+    removed function call `serializers#pinned`
+      removed function call `lib.pinned?`
+    removed function call `serializers#include_current_post_number?`
+2 times:       removed function call `lib#current_post_number`
+    removed function call `serializers#current_post_number`
+    removed function call `serializers#highest_post_number`
+      removed function call `lib#highest_post_number`
+    removed loop
+2 times:       removed function call `serializers#include_posted?`
+    removed function call `serializers#deleted_by`
+    removed function call `serializers#include_has_deleted?`
+      removed function call `guardian#can_see_deleted_posts?`
+    removed function call `serializers#actions_summary`
+      removed function call `lib#actions_summary`
+    removed function call `serializers#include_expandable_first_post?`
+      removed function call `models#expandable_first_post?`
+    removed function call `serializers#include_is_warning?`
+      removed function call `serializers#is_warning`
+    removed function call `serializers#chunk_size`
+    removed function call `serializers#bookmarked`
+      removed function call `lib#has_bookmarks?`
+    removed function call `serializers#include_message_archived?`
+    removed function call `serializers#topic_timer`
+      removed function call `models#public_topic_timer`
+    removed function call `serializers#include_unicode_title?`
+    removed function call `serializers#message_bus_last_id`
+    removed function call `serializers#participant_count`
+      removed function call `lib#participant_count`
+2 times:     removed function call `serializers#include_destination_category_id?`
+2 times:       removed function call `guardian#can_see_shared_draft?`
+2 times:       removed function call `models.shared_drafts_enabled?`
+    removed function call `serializers#include_pm_with_non_human_user?`
+    removed function call `serializers#include_queued_posts_count?`
+3 times:       removed function call `lib#is_staff?`
+    removed function call `serializers#show_read_indicator`
+      removed function call `lib#show_read_indicator?`
+    removed function call `serializers#include_requested_group_name?`
+    removed function call `serializers#thumbnails`
+      removed function call `models.transform_ids`
+      removed function call `lib#topic_thumbnail_sizes`
+      removed function call `models#thumbnail_info`
+    removed function call `serializers#include_user_last_posted_at?`
+    removed function call `serializers#slow_mode_enabled_until`
+      removed function call `models#slow_mode_topic_timer`
+    removed function call `serializers#include_has_localized_content?`
+    removed function call `serializers#include_can_localize_topic?`
+    removed function call `serializers#include_is_nested_view?`
+      removed function call `models#nested_view?`
+2 times:     removed function call `freedom_patches#include!`
+      removed function call `serializers#details`
+3 times:       removed function call `serializers#can_edit`
+      removed function call `serializers#notification_level`
+      removed function call `serializers#include_notifications_reason_id?`
+      removed function call `serializers#include_can_move_posts?`
+      removed function call `serializers#can_move_posts`
+      removed function call `serializers#include_can_delete?`
+3 times:       removed function call `serializers#can_delete`
+3 times:       removed function call `serializers#include_can_permanently_delete?`
+      removed function call `serializers#include_can_recover?`
+      removed function call `serializers#include_can_remove_allowed_users?`
+      removed function call `serializers#can_remove_allowed_users`
+      removed function call `serializers#include_can_invite_to?`
+      removed function call `serializers#can_invite_to`
+      removed function call `serializers#include_can_invite_via_email?`
+      removed function call `serializers#can_invite_via_email`
+      removed function call `serializers#include_can_create_post?`
+      removed function call `serializers#can_create_post`
+      removed function call `serializers#include_can_reply_as_new_topic?`
+      removed function call `serializers#can_reply_as_new_topic`
+      removed function call `serializers#include_can_flag_topic?`
+      removed function call `serializers#can_flag_topic`
+      removed function call `serializers#can_convert_topic`
+      removed function call `serializers#include_can_edit_tags?`
+      removed function call `serializers#include_can_publish_page?`
+5 times:       removed function call `serializers#include_can_close_topic?`
+      removed function call `serializers#can_close_topic`
+      removed function call `serializers#can_archive_topic`
+      removed function call `serializers#can_split_merge_topic`
+      removed function call `serializers#can_edit_staff_notes`
+      removed function call `serializers#include_can_toggle_topic_visibility?`
+      removed function call `serializers#include_can_pin_unpin_topic?`
+      removed function call `serializers#include_can_banner_topic?`
+      removed function call `serializers#can_moderate_category`
+      removed function call `serializers#include_can_remove_self_id?`
+2 times:       removed function call `serializers#include_participants?`
+      removed function call `serializers#participants`
+2 times:       removed function call `serializers#include_allowed_users?`
+3 times:       removed function call `freedom_patches#include!`
+      removed function call `serializers#include_links?`
+      removed function call `serializers#include_allowed_groups?`
+    removed function call `serializers#include_pending_posts?`
+    removed function call `serializers#include_categories?`
+    removed function call `serializers#include_published_page?`
+  changed function call `markdown_endpoint#post_stream` to function call `markdown_endpoint#render` and changed to return string instead of object
+    changed function call `lib#posts` to function call `lib#user` and changed to return User instead of array
+2 times:       removed function call `serializers#post_notice_created_by_users`
+2 times:       removed function call `serializers#include_name?`
+2 times:       removed function call `serializers#name`
+2 times:       removed function call `serializers#username`
+2 times:       removed function call `serializers#avatar_template`
+      removed function call `serializers#cooked`
+2 times:       removed function call `serializers#include_cooked_hidden?`
+2 times:       removed function call `serializers#posts_count`
+2 times:       removed function call `serializers#score`
+2 times:       removed function call `serializers#yours`
+2 times:       removed function call `serializers#topic_slug`
+2 times:       removed function call `serializers#include_topic_title?`
+2 times:       removed function call `serializers#include_topic_html_title?`
+2 times:       removed function call `serializers#include_category_id?`
+2 times:       removed function call `serializers#include_display_username?`
+2 times:       removed function call `serializers#display_username`
+2 times:       removed function call `serializers#primary_group_name`
+2 times:       removed function call `serializers#flair_name`
+2 times:       removed function call `serializers#flair_url`
+2 times:       removed function call `serializers#flair_bg_color`
+2 times:       removed function call `serializers#flair_color`
+2 times:       removed function call `serializers#flair_group_id`
+2 times:       removed function call `serializers#badges_granted`
+2 times:       removed function call `serializers#version`
+2 times:       removed function call `serializers#can_recover`
+2 times:       removed function call `serializers#can_see_hidden_post`
+2 times:       removed function call `serializers#can_wiki`
+2 times:       removed function call `serializers#include_link_counts?`
+2 times:       removed function call `serializers#include_read?`
+2 times:       removed function call `serializers#read`
+2 times:       removed function call `serializers#user_title`
+2 times:       removed function call `serializers#include_title_is_group?`
+2 times:       removed function call `serializers#include_reply_to_user?`
+2 times:       removed function call `serializers#bookmarked`
+2 times:       removed function call `serializers#include_bookmark_reminder_at?`
+2 times:       removed function call `serializers#include_bookmark_id?`
+2 times:       removed function call `serializers#include_bookmark_name?`
+2 times:       removed function call `serializers#include_bookmark_auto_delete_preference?`
+2 times:       removed function call `serializers#include_raw?`
+2 times:       removed function call `serializers#actions_summary`
+      removed function call `serializers#moderator?`
+2 times:       removed function call `serializers#admin?`
+2 times:       removed function call `serializers#staff?`
+2 times:       removed function call `serializers#include_group_moderator?`
+2 times:       removed function call `serializers#include_draft_sequence?`
+2 times:       removed function call `serializers#include_hidden_reason_id?`
+2 times:       removed function call `serializers#trust_level`
+2 times:       removed function call `serializers#include_deleted_by?`
+      removed function call `serializers#can_view_edit_history`
+2 times:       removed function call `serializers#include_user_custom_fields?`
+2 times:       removed function call `serializers#include_static_doc?`
+2 times:       removed function call `serializers#include_via_email?`
+2 times:       removed function call `serializers#include_is_auto_generated?`
+2 times:       removed function call `serializers#include_action_code?`
+2 times:       removed function call `serializers#include_action_code_who?`
+2 times:       removed function call `serializers#include_action_code_path?`
+2 times:       removed function call `serializers#include_notice?`
+2 times:       removed function call `serializers#include_notice_created_by_user?`
+2 times:       removed function call `serializers#include_last_wiki_edit?`
+2 times:       removed function call `serializers#include_locked?`
+2 times:       removed function call `serializers#include_excerpt?`
+2 times:       removed function call `serializers#include_truncated?`
+2 times:       removed function call `serializers#include_reviewable_id?`
+2 times:       removed function call `serializers#reviewable_id`
+2 times:       removed function call `serializers#include_reviewable_score_count?`
+2 times:       removed function call `serializers#reviewable_score_count`
+2 times:       removed function call `serializers#include_reviewable_score_pending_count?`
+2 times:       removed function call `serializers#reviewable_score_pending_count`
+2 times:       removed function call `serializers#include_user_suspended?`
+2 times:       removed function call `serializers#include_user_locale?`
+2 times:       removed function call `serializers#include_user_status?`
+2 times:       removed function call `serializers#include_mentioned_users?`
+2 times:       removed function call `serializers#post_url`
+2 times:       removed function call `serializers#include_post_localizations_count?`
+2 times:       removed function call `serializers#include_can_localize_post?`
+2 times:       removed function call `serializers#include_locale?`
+2 times:       removed function call `serializers#include_is_localized?`
+2 times:       removed function call `serializers#include_language?`
+2 times:       removed function call `serializers#include_localization_outdated?`
+2 times:       removed function call `serializers#include_localized_oneboxes?`
+      removed function call `models#readers_count`
+    added SQL `SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 444 AND "group_users"."group_id" = 60 LIMIT 1 /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.md',thread_id='5728'*/`
+    changed function call `models.encode_component` to function call `models.types` and changed to return Enum instead of string
+    added function call `lib.translated_topic_title`
+      added function call `lib.show_translated_topic?`
+    changed function call `models#readers_count` to function call `models#url` and changed to return string instead of integer
+      changed function call `lib.disallow_raw_sql!` to function call `lib.base_url` and changed to return string instead of array
+    changed function call `lib#all_flags` to function call `lib#visible_tags` and changed to return ActiveRecord::AssociationRelation instead of array
+      added function call `lib#can_see_tags?`
+      changed SQL `SELECT "users"."id" FROM "users" INNER JOIN "ignored_users" ON "users"."id" = "ignored_users"."ignored_user_id" WHERE "ignored_users"."user_id" = 444 /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213%2F2.json',thread_id='5728'*/` to SQL `SELECT a.attname, format_type(a.atttypid, a.atttypmod),        pg_get_expr(d.adbin, d.adrelid), a.attnotnull, a.atttypid, a.atttypmod,        c.collname, col_description(a.attrelid, a.attnum) AS comment,        attidentity AS identity,        attgenerated as attgenerated   FROM pg_attribute a   LEFT JOIN pg_attrdef d ON a.attrelid = d.adrelid AND a.attnum = d.adnum   LEFT JOIN pg_type t ON a.atttypid = t.oid   LEFT JOIN pg_collation c ON a.attcollation = c.oid AND a.attcollation <> t.typcollation  WHERE a.attrelid = '"tag_group_permissions"'::regclass    AND a.attnum > 0 AND NOT a.attisdropped  ORDER BY a.attnum  /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.md',thread_id='5728'*/`
+      changed function call `models.flag_types` to function call `models.permission_types`
+      changed function call `lib.flags` to function call `lib.visible_tags` and changed to return ActiveRecord::Relation instead of array
+    changed SQL `SELECT "post_actions".* FROM "post_actions" WHERE "post_actions"."deleted_at" IS NULL AND "post_actions"."post_id" IN (410, 411) AND "post_actions"."user_id" = 444 /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213%2F2.json',thread_id='5728'*/` to SQL `SELECT "tags".* FROM "tags" INNER JOIN "topic_tags" ON "tags"."id" = "topic_tags"."tag_id" WHERE "topic_tags"."topic_id" = 213 /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.md',thread_id='5728'*/`
+    added function call `models#url`
+      added function call `models#slug`
+      changed function call `lib.disabled_flag_types` to function call `lib.base_url` and changed to return string instead of Enum
+    changed function call `markdown_endpoint#in_any_groups?` to function call `markdown_endpoint#render` and changed to return string instead of boolean
+      removed function call `models#is_system_user?`
+      removed function call `models#belonging_to_group_ids`
+      changed function call `freedom_patches.actions` to function call `freedom_patches.t` and changed to return string instead of void
+    changed function call `models#authenticated?` to function call `models#avatar_template` and changed to return string instead of boolean
+      changed function call `models.types` to function call `models.default_template` and changed to return string instead of Enum
+    changed function call `lib.belonging_to_group_ids` to function call `lib.absolute` and changed to return string instead of array
+      added function call `lib.asset_host`
+      changed function call `lib.actions` to function call `lib.base_url_no_prefix` and changed to return string instead of void
+    changed function call `models#post_can_act?` to function call `models#full_url` and changed to return string instead of boolean
+      removed function call `lib#authenticated?`
+      removed function call `models#anonymous?`
+      removed function call `models#silenced?`
+2 times:       added function call `lib.base_url`
+      removed function call `lib#disabled_flag_types`
+      removed function call `models#in_any_groups?`
+      changed function call `models#flag_types` to function call `models#encoded_username` and changed to return string instead of Enum
+    changed function call `freedom_patches.belonging_to_group_ids` to function call `freedom_patches.t` and changed to return string instead of array
+2 times:       added function call `freedom_patches.overrides_by_locale`
+      added function call `freedom_patches.translate_no_override`
+    added function call `models#full_url`
+      removed function call `models#slug`
+      changed SQL `SELECT "categories"."id" FROM "categories" LEFT JOIN categories categories2 ON categories2.id = categories.parent_category_id LEFT JOIN category_users ON category_users.category_id = categories.id AND category_users.user_id = 444 LEFT JOIN category_users category_users2 ON category_users2.category_id = categories2.id AND category_users2.user_id = 444 WHERE "categories"."parent_category_id" IS NOT NULL AND ((category_users.id IS NULL AND COALESCE(category_users2.notification_level, 1) = 0))` to SQL `SELECT "topics".* FROM "topics" WHERE "topics"."deleted_at" IS NULL AND "topics"."id" = 213 /*action='show',application='Discourse',controller='topics',request_path='%2Ft%2Fthis-is-a-test-topic-0%2F213.md',thread_id='5728'*/`
+    removed function call `serializers#include_stream?`
+    removed function call `lib#is_mega_topic?`
+    removed function call `lib#filtered_post_ids`
+    removed function call `serializers#include_gaps?`
+    removed function call `lib#gaps`
+    changed function call `markdown_endpoint#has_deleted` to function call `markdown_endpoint#render` and changed to return string instead of void
+      removed function call `lib#has_deleted?`
+      changed function call `freedom_patches.post_action_type_view` to function call `freedom_patches.t` and changed to return string instead of PostActionTypeView
+      removed function call `guardian#post_can_act?`
+    changed function call `freedom_patches.include_can_convert_topic?` to function call `freedom_patches.t` and changed to return string instead of boolean
+      changed function call `freedom_patches.include_can_review_topic?` to function call `freedom_patches.translate_no_override` and changed to return string instead of boolean
+    changed function call `lib.can_review_topic?` to function call `lib.base_url` and changed to return string instead of boolean
+      removed function call `lib#anonymous?`
+      added function call `lib.base_url_no_prefix`
+      changed function call `lib.static_doc_topic_ids` to function call `lib.base_path` and changed to return string instead of array
+    changed function call `lib.locked?` to function call `lib.asset_host`
+    added function call `lib.cache`
+    added function call `lib#fetch`
+      added function call `lib#normalize_key`
+      changed function call `lib#silenced?` to function call `lib#redis` and changed to return DiscourseRedis instead of void
+      changed function call `lib.staff?` to function call `lib.ignore_readonly` and changed to return void instead of boolean
+      changed function call `markdown_endpoint#can_toggle_topic_visibility` to function call `markdown_endpoint#to_markdown` and changed to return string instead of boolean
+      changed function call `lib#is_staff?` to function call `lib#write_entry`
+    changed function call `lib#can_remove_self_id` to function call `lib#prev_page` and changed to return void instead of integer
+      removed function call `lib#user`
+    added function call `lib#next_page`
+      added function call `lib#last_post`
+      changed function call `lib#encode_component` to function call `lib#highest_post_number` and changed to return integer instead of string
+      changed function call `lib#encode` to function call `lib#last_post` and changed to return Post instead of string
+  changed function call `markdown_endpoint#encode` to function call `markdown_endpoint#render_markdown`
+  removed function call `lib#allow_embed_mode`
+    removed function call `lib#embed_mode_allowed?`
+  removed loop
+    removed function call `controllers#spa_boot_request?`
+  removed function call `lib#ensure_vary_header`
+  removed function call `controllers#conditionally_allow_site_embedding`
+  removed function call `controllers#perform_refresh_session`
+    removed function call `models#user`
+      removed function call `models#impersonated_user`
+  removed function call `lib#add_readonly_header`
+  removed function call `freedom_patches.locale=`
+  changed function call `lib#authenticated?` to function call `lib#allow_embed_mode` and changed to return void instead of boolean
+    changed function call `lib#can_lazy_load_categories?` to function call `lib#embed_mode_allowed?`
+      removed function call `lib#in_any_groups?`
+  changed function call `controllers#is_system_user?` to function call `controllers#spa_boot_request?` and changed to return boolean instead of void
+  changed function call `controllers#bookmarks` to function call `controllers#add_early_hint_header` and changed to return void instead of ActiveRecord::Relation
+    removed function call `concerns#trashed?`
+  removed function call `controllers#dont_cache_page`
+    removed function call `controllers#bfcache_compatibility_mode?`
+  removed function call `controllers#set_current_user_header_for_logs`
+  removed function call `lib.custom_payload`
+  removed function call `lib#add`
+    removed function call `lib#add_with_opts`
+  removed function call `action_dispatch/session#commit_session?`

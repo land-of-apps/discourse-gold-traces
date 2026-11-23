@@ -1,0 +1,20 @@
+  WARN api keys works in headers: 733.5 KiB, 2238 events, 419 code objects, 144 SQL, 1 HTTP, 12 labels
+       warning: is large (733.5 KiB)
+       warning: has 2238 events
+  WARN api keys does not allow overloaded requests to bypass granular API key scopes: 1.3 MiB, 4014 events, 351 code objects, 205 SQL, 0 HTTP, 8 labels
+       warning: is large (1.3 MiB)
+       warning: has 4014 events
+  OK   api keys allows parameters on ics routes: 438.9 KiB, 1244 events, 246 code objects, 39 SQL, 2 HTTP, 15 labels
+  WARN allows changing ownership with change_owner scope: 726.1 KiB, 1974 events, 304 code objects, 89 SQL, 1 HTTP, 17 labels
+       warning: is large (726.1 KiB)
+       warning: has 1974 events
+  OK   denies access without change_owner scope: 213.5 KiB, 472 events, 84 code objects, 22 SQL, 1 HTTP, 7 labels
+  OK   fails to update topic status in an unpermitted category: 191.2 KiB, 394 events, 84 code objects, 14 SQL, 1 HTTP, 6 labels
+  WARN updates topic status in a permitted category: 575.5 KiB, 1632 events, 324 code objects, 74 SQL, 1 HTTP, 12 labels
+       warning: is large (575.5 KiB)
+       warning: has 1632 events
+  OK   creates an scope with allowed parameters: 280.3 KiB, 638 events, 153 code objects, 11 SQL, 1 HTTP, 15 labels
+4 examples, 0 failures
+4 examples, 0 failures
+1 example, 0 failures
+Checked 8 trace(s): suitable and stable across two recordings.

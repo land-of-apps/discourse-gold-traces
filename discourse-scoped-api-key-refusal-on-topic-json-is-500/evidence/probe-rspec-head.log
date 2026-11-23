@@ -1,0 +1,18 @@
+Failures:
+     Failure/Error: expect(response.status).to eq(403)
+       expected: 403
+            got: 500
+Error encountered while processing /t/46.json.
+  Discourse::InvalidAccess: You are not permitted to view the requested resource. The API username or key is invalid.
+Error encountered while processing (no request path).
+  Discourse::InvalidAccess: You are not permitted to view the requested resource. The API username or key is invalid.
+     Failure/Error: expect(response.status).to eq(403)
+       expected: 403
+            got: 500
+Error encountered while processing /t/46.json.
+  Discourse::InvalidAccess: You are not permitted to view the requested resource. The API username or key is invalid.
+Error encountered while processing (no request path).
+  Discourse::InvalidAccess: You are not permitted to view the requested resource. The API username or key is invalid.
+7 examples, 2 failures
+rspec ./spec/requests/goldtrace_api_key_path_scope_probe_spec.rb[1:4] # goldtrace api key path scope probe refuses the other topic's JSON view with 403, like every other scoped refusal
+rspec ./spec/requests/goldtrace_api_key_path_scope_probe_spec.rb[1:7] # goldtrace api key path scope probe refuses a topic's JSON view to an unknown key with 403

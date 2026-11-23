@@ -1,0 +1,144 @@
+Run options: include {full_description: /(?-mix:success\ by\ username\ and\ password\ logs\ in\ correctly)|(?-mix:\#email_login\ with\ valid\ token\ returns\ success)|(?-mix:logs\ in\ an\ existing\ user\ with\ a\ correct\ code)|(?-mix:removes\ the\ session\ variable\ and\ the\ auth\ token\ cookies)|(?-mix:\#sso_login\ allows\ you\ to\ create\ an\ account)/}
+.....
+
+Finished in 7.53 seconds (files took 10.96 seconds to load)
+5 examples, 0 failures
+
+Run options: include {full_description: /\#perform_account_activation\ with\ valid\ token\ with\ response\ correctly\ logs\ on\ user/}
+.
+
+Finished in 4.64 seconds (files took 10.75 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /\#perform_accept_invitation\ with\ an\ email\ invite\ redeems\ the\ invite/}
+.
+
+Finished in 5.34 seconds (files took 10.68 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /with\ api\ allows\ to\ create\ posts\ in\ import_mode/}
+.
+
+Finished in 10.13 seconds (files took 10.72 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /returns\ correct\ stream\ length\ after\ adding\ a\ draft/}
+.
+
+Finished in 5.32 seconds (files took 10.65 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /\#update\ when\ logged\ in\ as\ an\ admin\ sets\ the\ value\ when\ the\ param\ is\ present/}
+.
+
+Finished in 5.7 seconds (files took 10.56 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /creates\ category\ with\ description\ containing\ markdown/}
+.
+
+Finished in 7.04 seconds (files took 10.62 seconds to load)
+1 example, 0 failures
+
+  WARN success by username and password logs in correctly: 706.2 KiB, 2314 events, 450 code objects, 67 SQL, 1 HTTP, 17 labels
+       warning: is large (706.2 KiB)
+       warning: has 2314 events
+       repeated: 98x Guardian#authenticated?, 67x SQL, 52x Guardian#is_me?, 38x UserGuardian#can_edit_user?, 37x Guardian#can_edit?
+       labels: crypto.decrypt, crypto.encrypt, crypto.final, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, format.json.generate, http.session.read, http.session.write, log, mvc.after_action, mvc.before_action, mvc.render, random.secure, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveModel::Serializer#include!, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AnonymousAction.consume, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#rate_limit_second_factor!, ApplicationController#render_json_dump, ApplicationController#render_serialized, ApplicationController#resolve_safe_mode, ApplicationController#serialize_data, ApplicationController#server_session, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Archetype.private_message (+395 more)
+  OK   #email_login with valid token returns success: 489.9 KiB, 1376 events, 264 code objects, 78 SQL, 1 HTTP, 19 labels
+       repeated: 78x SQL, 74x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 74x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 24x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 10x HasCustomFields#custom_fields_clean?
+       labels: crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, http.session.read, http.session.write, lang.eval, lang.eval.safe, log, mvc.after_action, mvc.before_action, mvc.render, random.secure, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, AnonymousAction.consume, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#rate_limit_second_factor!, ApplicationController#resolve_safe_mode, ApplicationController#server_session, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Auth::DefaultCurrentUserProvider.find_v0_auth_cookie, Auth::DefaultCurrentUserProvider.find_v1_auth_cookie, BadgeGranter.queue_badge_grant, CommonPasswords.common_password? (+209 more)
+  WARN logs in an existing user with a correct code: 1013.7 KiB, 3160 events, 556 code objects, 150 SQL, 1 HTTP, 16 labels
+       warning: is large (1013.7 KiB)
+       warning: has 3160 events
+       repeated: 150x SQL, 98x Guardian#authenticated?, 60x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 60x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 52x Guardian#is_me?
+       labels: crypto.encrypt, crypto.final, crypto.secure_compare, crypto.set_auth_data, crypto.set_iv, crypto.set_key, format.json.generate, http.session.read, http.session.write, log, mvc.after_action, mvc.before_action, mvc.render, random.secure, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveModel::Serializer#include!, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, AnonymousAction.consume, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#render_json_dump, ApplicationController#render_serialized, ApplicationController#resolve_safe_mode, ApplicationController#serialize_data, ApplicationController#service_params, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Archetype.private_message, AssetProcessor.create_new_context (+502 more)
+  WARN removes the session variable and the auth token cookies: 506.4 KiB, 1420 events, 249 code objects, 57 SQL, 2 HTTP, 18 labels
+       warning: is large (506.4 KiB)
+       repeated: 64x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 64x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 57x SQL, 20x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 14x String#unpack1
+       labels: crypto.decrypt, crypto.encrypt, crypto.final, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, format.json.generate, http.session.clear, http.session.read, http.session.write, log, mvc.after_action, mvc.before_action, mvc.controller, random.secure, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, ApplicationController#add_early_hint_header, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#resolve_safe_mode, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Auth::DefaultCurrentUserProvider.find_v0_auth_cookie, Auth::DefaultCurrentUserProvider.find_v1_auth_cookie, BadgeGranter.queue_badge_grant, CommonPasswords.common_password?, CommonPasswords.load_passwords, CommonPasswords.password_list (+192 more)
+  WARN #sso_login allows you to create an account: 825.5 KiB, 2394 events, 344 code objects, 101 SQL, 2 HTTP, 22 labels
+       warning: is large (825.5 KiB)
+       warning: has 2394 events
+       repeated: 101x SQL, 89x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 89x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 37x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 28x DiscourseRedis.ignore_readonly
+       labels: crypto.decrypt, crypto.encrypt, crypto.final, crypto.secure_compare, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, format.json.generate, http.session.read, http.session.write, job.create, log, mvc.after_action, mvc.before_action, mvc.controller, mvc.render, random.secure, security.authorization, serialize, site.archived, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, AnonymousAction.consume, ApplicationController#add_early_hint_header, ApplicationController#bfcache_compatibility_mode?, ApplicationController#challenge_value, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#honeypot_value, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#resolve_safe_mode, ApplicationController#server_session, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, ApplicationSerializer.expire_cache_fragment!, ApplicationSerializer.fragment_cache (+286 more)
+  WARN #perform_account_activation with valid token with response correctly logs on user: 542.4 KiB, 1512 events, 268 code objects, 100 SQL, 1 HTTP, 20 labels
+       warning: is large (542.4 KiB)
+       warning: has 1512 events
+       repeated: 100x SQL, 83x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 83x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 29x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 10x HasCustomFields#custom_fields_clean?
+       labels: crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, http.session.read, http.session.write, lang.eval, lang.eval.safe, log, mvc.after_action, mvc.before_action, mvc.render, random.secure, security.authorization, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, AnonymousAction.consume, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#resolve_safe_mode, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Auth::DefaultCurrentUserProvider.find_v0_auth_cookie, Auth::DefaultCurrentUserProvider.find_v1_auth_cookie, BadgeGranter.queue_badge_grant, CommonPasswords.common_password?, CommonPasswords.password_list, CommonPasswords.redis (+213 more)
+  WARN #perform_accept_invitation with an email invite redeems the invite: 872.8 KiB, 2582 events, 374 code objects, 134 SQL, 1 HTTP, 22 labels
+       warning: is large (872.8 KiB)
+       warning: has 2582 events
+       repeated: 134x SQL, 118x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 118x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 46x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 23x HtmlPrettify#entity
+       labels: crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, http.session.read, http.session.write, job.create, lang.eval, lang.eval.safe, log, mvc.after_action, mvc.before_action, mvc.render, random.secure, security.authorization, serialize, site.archived, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#resolve_safe_mode, ApplicationController#server_session, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Archetype.default, Archetype.private_message, Auth::DefaultCurrentUserProvider.find_v0_auth_cookie, Auth::DefaultCurrentUserProvider.find_v1_auth_cookie, BadgeGranter.queue_badge_grant, Cache#fetch (+318 more)
+  WARN with api allows to create posts in import_mode: 4.9 MiB, 16750 events, 827 code objects, 551 SQL, 3 HTTP, 15 labels
+       warning: is large (4.9 MiB)
+       warning: has 16750 events
+       repeated: 551x SQL, 206x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 188x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 188x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 140x Roleable#staff?
+       labels: deserialize.safe, deserialize.unsafe, format.json.generate, http.session.read, http.session.write, lang.eval, lang.eval.safe, log, mvc.after_action, mvc.before_action, mvc.render, security.authorization, serialize, site.archived, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, AllowedIpAddressValidator#validate_each, ApiKey#generate_key, ApiKey#key, ApiKey#key_available?, ApiKey#request_allowed?, ApiKey#update_last_used!, ApiKey.hash_key, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#resolve_safe_mode, ApplicationController#serialize_data, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Archetype.default (+785 more)
+  OK   returns correct stream length after adding a draft: 462.9 KiB, 1348 events, 247 code objects, 65 SQL, 2 HTTP, 22 labels
+       repeated: 65x SQL, 25x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 25x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 14x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, 12x Scheduler::Deferrable.later
+       labels: crypto.decrypt, crypto.encrypt, crypto.final, crypto.pkcs5, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, http.session.read, http.session.write, lang.eval, lang.eval.safe, log, mvc.after_action, mvc.before_action, mvc.controller, mvc.render, random.secure, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, ApplicationController#add_early_hint_header, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#fetch_int_from_params, ApplicationController#fetch_limit_from_params, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#persist_locale_param_to_cookie, ApplicationController#resolve_safe_mode, ApplicationController#serialize_data, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Archetype.private_message, AssetProcessor.create_new_context, AssetProcessor.ember_version, AssetProcessor.load_or_build_processor_source (+190 more)
+  OK   #update when logged in as an admin sets the value when the param is present: 209.3 KiB, 546 events, 156 code objects, 9 SQL, 1 HTTP, 15 labels
+       repeated: 12x Service::Base::Context.build, 11x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 11x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 9x SQL, 5x DiscourseRedis.ignore_readonly
+       labels: crypto.decrypt, crypto.final, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, format.json.generate, http.session.read, http.session.write, log, mvc.after_action, mvc.before_action, security.authorization, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, ActiveSupportTypeExtensions::Array#cast_value, Admin::SiteSettingsController#update, AdminConstraint#custom_admin_check, AdminConstraint#matches?, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#resolve_safe_mode, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Auth::DefaultCurrentUserProvider.find_v0_auth_cookie, Auth::DefaultCurrentUserProvider.find_v1_auth_cookie, CrawlerDetection.crawler?, CrawlerDetection.crawler_layout_request?, Discourse.base_path (+111 more)
+  WARN creates category with description containing markdown: 735.4 KiB, 2166 events, 407 code objects, 69 SQL, 1 HTTP, 17 labels
+       warning: is large (735.4 KiB)
+       warning: has 2166 events
+       repeated: 69x SQL, 49x LocaleSiteSetting.language_names, 27x ActiveSupport::Callbacks::CallbackSequence#invoke_before, 27x ActiveSupport::Callbacks::CallbackSequence#invoke_after, 24x ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!
+       labels: crypto.decrypt, crypto.final, crypto.set_auth_data, crypto.set_auth_tag, crypto.set_iv, crypto.set_key, deserialize.safe, format.json.generate, format.yaml.parse, http.session.read, http.session.write, log, mvc.after_action, mvc.before_action, mvc.render, serialize, string.unpack
+       project code objects: ActionDispatch::Session::DiscourseCookieStore#commit_session?, ActiveModel::Serializer#include!, ActiveRecord::AttributeMethods::ClassMethods.disallow_raw_sql!, ApplicationController#bfcache_compatibility_mode?, ApplicationController#clear_notifications, ApplicationController#conditionally_allow_site_embedding, ApplicationController#dont_cache_page, ApplicationController#ensure_dont_cache_page, ApplicationController#guardian, ApplicationController#handle_theme, ApplicationController#login_method, ApplicationController#perform_refresh_session, ApplicationController#render_json_dump, ApplicationController#render_serialized, ApplicationController#resolve_safe_mode, ApplicationController#serialize_data, ApplicationController#set_crawler_header, ApplicationController#set_current_user_for_logs, ApplicationController#set_current_user_header_for_logs, ApplicationController#set_mp_snapshot_fields, ApplicationController#spa_boot_request?, ApplicationController#use_crawler_layout?, ApplicationController#with_resolved_locale, ApplicationController.requires_login_arg, ApplicationRequest.increment!, Archetype.default, Archetype.private_message, Auth::DefaultCurrentUserProvider.find_v0_auth_cookie, Auth::DefaultCurrentUserProvider.find_v1_auth_cookie, BaseTimer.public_types (+357 more)
+Run options: include {full_description: /(?-mix:success\ by\ username\ and\ password\ logs\ in\ correctly)|(?-mix:\#email_login\ with\ valid\ token\ returns\ success)|(?-mix:logs\ in\ an\ existing\ user\ with\ a\ correct\ code)|(?-mix:removes\ the\ session\ variable\ and\ the\ auth\ token\ cookies)|(?-mix:\#sso_login\ allows\ you\ to\ create\ an\ account)/}
+.....
+
+Finished in 7.55 seconds (files took 10.66 seconds to load)
+5 examples, 0 failures
+
+Run options: include {full_description: /\#perform_account_activation\ with\ valid\ token\ with\ response\ correctly\ logs\ on\ user/}
+.
+
+Finished in 4.69 seconds (files took 10.72 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /\#perform_accept_invitation\ with\ an\ email\ invite\ redeems\ the\ invite/}
+.
+
+Finished in 5.27 seconds (files took 10.52 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /with\ api\ allows\ to\ create\ posts\ in\ import_mode/}
+.
+
+Finished in 9.87 seconds (files took 10.75 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /returns\ correct\ stream\ length\ after\ adding\ a\ draft/}
+.
+
+Finished in 5.55 seconds (files took 12.13 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /\#update\ when\ logged\ in\ as\ an\ admin\ sets\ the\ value\ when\ the\ param\ is\ present/}
+.
+
+Finished in 5.69 seconds (files took 10.85 seconds to load)
+1 example, 0 failures
+
+Run options: include {full_description: /creates\ category\ with\ description\ containing\ markdown/}
+.
+
+Finished in 6.99 seconds (files took 11.14 seconds to load)
+1 example, 0 failures
+
+Checked 11 trace(s): suitable and stable across two recordings.

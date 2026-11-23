@@ -1,0 +1,28 @@
+.FF
+
+Failures:
+
+  1) UserNotifications invitation email with Markdown in the topic title links only to the topic when the title closes the Markdown link early
+     Failure/Error: expect(hrefs).not_to include("https://evil.example/login")
+       expected ["https://evil.example/login", "http://test.localhost/t/payout-schedule-https-evil-example-login-see-here/11", "http://test.localhost/t/payout-schedule-https-evil-example-login-see-here/11"] not to include "https://evil.example/login"
+     # ./spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb:34:in 'block (3 levels) in <compiled>'
+     # ./spec/support/discourse_event_helper.rb:42:in 'block (2 levels) in <compiled>'
+
+  2) UserNotifications invitation email with Markdown in the topic title does not fetch a remote image named in the title
+     Failure/Error:
+       expect(html.css("img").map { |img| img["src"] }).not_to include(
+         "https://evil.example/open.gif",
+       )
+
+       expected ["https://evil.example/open.gif"] not to include "https://evil.example/open.gif"
+     # ./spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb:42:in 'block (3 levels) in <compiled>'
+     # ./spec/support/discourse_event_helper.rb:42:in 'block (2 levels) in <compiled>'
+
+Finished in 8.7 seconds (files took 11.18 seconds to load)
+3 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb[1:1:2] # UserNotifications invitation email with Markdown in the topic title links only to the topic when the title closes the Markdown link early
+rspec ./spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb[1:1:3] # UserNotifications invitation email with Markdown in the topic title does not fetch a remote image named in the title
+

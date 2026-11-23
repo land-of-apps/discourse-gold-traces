@@ -1,0 +1,191 @@
+== BASE probe recordings (files/base/gold_traces/evidence/probe)
+
+-- Markdown_topic_view_whisper_visibility_as_a_member_of_the_whisper_group_shows_the_whisper_in_both_views.appmap.json  (5598 events, 1619 KiB)
+   test_status: failed
+   HTTP GET /t/this-is-a-test-topic-0/214.json -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 448 AND "group_users"."group_id" = 61 LIMIT
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 448 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT 1 AS one FROM "categories" WHERE ((FALSE AND LENGTH(COALESCE(email_in, '')) > 0 AND email_in_allow_stra
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT DISTINCT "categories"."id" FROM "categories" INNER JOIN "category_groups" ON "categories"."id" = "categ
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT DISTINCT "categories"."id" FROM "categories" INNER JOIN "category_groups" ON "categories"."id" = "categ
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+
+-- Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_answers_the_Markdown_permalink_of_the_whisper.appmap.json  (0 events, 0 KiB)
+   test_status: failed
+
+-- Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_JSON_topic_view_and_the_JSON_post_permalink.appmap.json  (8752 events, 2652 KiB)
+   test_status: succeeded
+   HTTP GET /t/this-is-a-test-topic-0/214.json -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 447 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   HTTP GET /t/this-is-a-test-topic-0/214/2.json -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 447 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+
+-- Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_Markdown_topic_view.appmap.json  (0 events, 0 KiB)
+   test_status: failed
+== HEAD probe recordings (files/head/gold_traces/evidence/probe)
+
+-- Markdown_topic_view_whisper_visibility_as_a_member_of_the_whisper_group_shows_the_whisper_in_both_views.appmap.json  (6818 events, 1983 KiB)
+   test_status: succeeded
+   HTTP GET /t/this-is-a-test-topic-0/213.json -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 445 AND "group_users"."group_id" = 60 LIMIT
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 445 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT 1 AS one FROM "categories" WHERE ((FALSE AND LENGTH(COALESCE(email_in, '')) > 0 AND email_in_allow_stra
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT DISTINCT "categories"."id" FROM "categories" INNER JOIN "category_groups" ON "categories"."id" = "categ
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT DISTINCT "categories"."id" FROM "categories" INNER JOIN "category_groups" ON "categories"."id" = "categ
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   HTTP GET /t/this-is-a-test-topic-0/213.md -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 445 AND "group_users"."group_id" = 60 LIMIT
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 445 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL MarkdownEndpoint::TopicRenderer#render -> # This is a test topic 0
+
+**URL:** http://test.localhost/t/this-is-a-test-topic-0/213
+**Category:**  (...803 more characters)
+   SQL  SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 445 AND "group_users"."group_id" = 60 LIMIT
+   SQL  SELECT DISTINCT "categories"."id" FROM "categories" INNER JOIN "category_groups" ON "categories"."id" = "categ
+   SQL  SELECT "tags".* FROM "tags" INNER JOIN "topic_tags" ON "tags"."id" = "topic_tags"."tag_id" WHERE "topic_tags".
+
+-- Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_answers_the_Markdown_permalink_of_the_whisper.appmap.json  (2604 events, 1467 KiB)
+   test_status: failed
+   HTTP GET /t/this-is-a-test-topic-0/213/2.md -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 444 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL MarkdownEndpoint::TopicRenderer#render -> None
+   SQL  SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 444 AND "group_users"."group_id" = 60 LIMIT
+
+-- Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_JSON_topic_view_and_the_JSON_post_permalink.appmap.json  (8752 events, 2652 KiB)
+   test_status: succeeded
+   HTTP GET /t/this-is-a-test-topic-0/213.json -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 444 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   HTTP GET /t/this-is-a-test-topic-0/213/2.json -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 444 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+
+-- Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_Markdown_topic_view.appmap.json  (1074 events, 356 KiB)
+   test_status: failed
+   HTTP GET /t/this-is-a-test-topic-0/213.md -> None
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   SQL  SELECT "group_users"."group_id" FROM "group_users" WHERE "group_users"."user_id" = 444 /*action='show',applica
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL Topic.visible_post_types -> [1, 2, 3, 4]
+   CALL Roleable#whisperer? -> true
+   CALL MarkdownEndpoint::TopicRenderer#render -> # This is a test topic 0
+
+**URL:** http://test.localhost/t/this-is-a-test-topic-0/213
+**Category:**  (...486 more characters)
+   SQL  SELECT 1 AS one FROM "group_users" WHERE "group_users"."user_id" = 444 AND "group_users"."group_id" = 60 LIMIT

@@ -1,0 +1,924 @@
+{
+  "testFailures": [],
+  "newAppMaps": [],
+  "removedAppMaps": [],
+  "changedAppMaps": [
+    {
+      "appmap": "rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present",
+      "sequenceDiagramDiff": "rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present.diff.sequence.json"
+    },
+    {
+      "appmap": "rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown",
+      "sequenceDiagramDiff": "rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown.diff.sequence.json"
+    },
+    {
+      "appmap": "rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft",
+      "sequenceDiagramDiff": "rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft.diff.sequence.json"
+    },
+    {
+      "appmap": "rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite",
+      "sequenceDiagramDiff": "rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite.diff.sequence.json"
+    },
+    {
+      "appmap": "rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode",
+      "sequenceDiagramDiff": "rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode.diff.sequence.json"
+    },
+    {
+      "appmap": "rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user",
+      "sequenceDiagramDiff": "rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user.diff.sequence.json"
+    }
+  ],
+  "sequenceDiagramDiff": {
+    "added function call `lib#block_if_archived`": [
+      "rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present",
+      "rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown",
+      "rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode",
+      "rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user"
+    ],
+    "": [
+      "rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft"
+    ],
+    "added function call `lib#block_if_archived`\nadded function call `lib.allow_when_archived`\n  added function call `lib.actions_allowed_when_archived`": [
+      "rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite"
+    ]
+  },
+  "appMapMetadata": {
+    "base": {
+      "rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "CategoriesController #create logged in success creates category with description containing markdown",
+        "source_location": "spec/requests/categories_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "Admin::SiteSettingsController #update when logged in as an admin sets the value when the param is present",
+        "source_location": "spec/requests/admin/site_settings_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "DraftsController #index returns correct stream length after adding a draft",
+        "source_location": "spec/requests/drafts_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "InvitesController #perform_accept_invitation with an email invite redeems the invite",
+        "source_location": "spec/requests/invites_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "PostsController #create with api allows to create posts in import_mode",
+        "source_location": "spec/requests/posts_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_create_when_email_is_confirmed_success_by_username_and_password_logs_in_correctly": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #create when email is confirmed success by username and password logs in correctly",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_destroy_removes_the_session_variable_and_the_auth_token_cookies": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #destroy removes the session variable and the auth token cookies",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_email_login_with_valid_token_returns_success": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #email_login with valid token returns success",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_sso_login_allows_you_to_create_an_account": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #sso_login allows you to create an account",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_verify_login_code_logs_in_an_existing_user_with_a_correct_code": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #verify_login_code logs in an existing user with a correct code",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "UsersController #perform_account_activation with valid token with response correctly logs on user",
+        "source_location": "spec/requests/users_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    },
+    "head": {
+      "rspec/Admin_SiteSettingsController_update_when_logged_in_as_an_admin_sets_the_value_when_the_param_is_present": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "ff1079bc7c7e729001994fbb186a85fa245872c1"
+        },
+        "name": "Admin::SiteSettingsController #update when logged in as an admin sets the value when the param is present",
+        "source_location": "spec/requests/admin/site_settings_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/CategoriesController_create_logged_in_success_creates_category_with_description_containing_markdown": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "ff1079bc7c7e729001994fbb186a85fa245872c1"
+        },
+        "name": "CategoriesController #create logged in success creates category with description containing markdown",
+        "source_location": "spec/requests/categories_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/DraftsController_index_returns_correct_stream_length_after_adding_a_draft": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "ff1079bc7c7e729001994fbb186a85fa245872c1"
+        },
+        "name": "DraftsController #index returns correct stream length after adding a draft",
+        "source_location": "spec/requests/drafts_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/InvitesController_perform_accept_invitation_with_an_email_invite_redeems_the_invite": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "ff1079bc7c7e729001994fbb186a85fa245872c1"
+        },
+        "name": "InvitesController #perform_accept_invitation with an email invite redeems the invite",
+        "source_location": "spec/requests/invites_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/PostsController_create_with_api_allows_to_create_posts_in_import_mode": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "ff1079bc7c7e729001994fbb186a85fa245872c1"
+        },
+        "name": "PostsController #create with api allows to create posts in import_mode",
+        "source_location": "spec/requests/posts_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_create_when_email_is_confirmed_success_by_username_and_password_logs_in_correctly": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #create when email is confirmed success by username and password logs in correctly",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_destroy_removes_the_session_variable_and_the_auth_token_cookies": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #destroy removes the session variable and the auth token cookies",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_email_login_with_valid_token_returns_success": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #email_login with valid token returns success",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_sso_login_allows_you_to_create_an_account": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #sso_login allows you to create an account",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/SessionController_verify_login_code_logs_in_an_existing_user_with_a_correct_code": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-base",
+          "commit": "ddda70fe35a59827c4d9005a8915085f1f2ecbd8"
+        },
+        "name": "SessionController #verify_login_code logs in an existing user with a correct code",
+        "source_location": "spec/requests/session_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      },
+      "rspec/UsersController_perform_account_activation_with_valid_token_with_response_correctly_logs_on_user": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.4.10"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "8.0.5.1"
+          },
+          {
+            "name": "rspec",
+            "version": "3.13.6"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-archive-head",
+          "commit": "ff1079bc7c7e729001994fbb186a85fa245872c1"
+        },
+        "name": "UsersController #perform_account_activation with valid token with response correctly logs on user",
+        "source_location": "spec/requests/users_controller_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    }
+  },
+  "findingDiff": {
+    "new": [],
+    "resolved": []
+  },
+  "sqlDiff": {
+    "newQueries": [],
+    "removedQueries": [],
+    "newTables": [],
+    "removedTables": []
+  },
+  "apiDiff": {
+    "breakingDifferencesFound": false,
+    "nonBreakingDifferences": [],
+    "unclassifiedDifferences": []
+  }
+}

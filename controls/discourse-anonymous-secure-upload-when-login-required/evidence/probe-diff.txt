@@ -1,0 +1,23 @@
+changed HTTP server request `GET /secure-uploads/*path` to return 403 instead of 302
+  changed function call `controllers#with_resolved_locale` to return exception! instead of string
+    changed function call `controllers#show_secure` to return exception! instead of string
+      added function call `app#handle_secure_upload_request`
+    added function call `freedom_patches.locale=`
+    removed function call `lib#ensure_vary_header`
+    removed function call `controllers#conditionally_allow_site_embedding`
+    removed function call `controllers#dont_cache_page`
+    removed function call `controllers#perform_refresh_session`
+    removed function call `lib#add_readonly_header`
+  added function call `controllers#rescue_discourse_actions`
+2 times:     added function call `controllers#with_resolved_locale`
+2 times:       added function call `lib.anonymous_locale`
+      changed function call `freedom_patches.handle_secure_upload_request` to function call `freedom_patches.ensure_all_loaded!` and changed to return array instead of string
+3 times:       added function call `freedom_patches.locale=`
+      added loop
+    added function call `controllers#handle_theme`
+      added function call `controllers#resolve_safe_mode`
+2 times:       added function call `lib#allow_themes?`
+      added function call `controllers#guardian`
+      added function call `freedom_patches.ensure_all_loaded!`
+      added function call `freedom_patches.t`
+      added function call `views.render`

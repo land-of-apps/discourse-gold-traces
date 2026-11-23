@@ -1,0 +1,23 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (1 AppMap(s))...
+Archiving head (1 AppMap(s))...
+Comparing...
+Base: eab12546668 = eab12546668 test(probe): anonymous secure upload access when login is required, fails on this revision, recordings kept as evidence, recording /home/ubuntu/work/discourse-cve49099-base/gold_traces/evidence/base/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json
+Head: HEAD = a0f5ef6fee4 test(probe): anonymous secure upload access when login is required, gold traces seeded, recording /home/ubuntu/work/discourse-cve49099-head/gold_traces/baseline/appmaps/rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json
+
+Traces: 1 changed, 0 new, 0 removed.
+  changed  adhoc/anonymous visitor, login required
+           527 of 596 nodes: 467 added, 39 removed, 21 changed, 0 moved  (diff/adhoc/anonymous visitor, login required.diff.sequence.json)
+           labels:  security.authorization, mvc.template
+           text:    text/adhoc/anonymous visitor, login required.diff.txt
+Moved blocks: shown as removed plus added (AppMap CLI 3.203.0; 3.204.0 or later reports a move).
+SQL: 18 new queries, 5 removed; tables +color_scheme_colors, +color_schemes, +optimized_images, +pg_attrdef, +pg_attribute, +pg_class, +pg_collation, +pg_index, +pg_namespace, +pg_type, +theme_fields, +theme_settings, +theme_svg_sprites, +themes, -posts, -shared_drafts, -topics, -users.
+API: BREAKING change found, 1 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Command:       node /home/ubuntu/repos/goldtrace-examples/skills/appmap-review/assets/review.mjs compare --base-appmap ../discourse-cve49099-base/gold_traces/evidence/base/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json --head-appmap gold_traces/baseline/appmaps/rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json --name "anonymous visitor, login required" --base eab12546668 --head HEAD
+Run in:        /home/ubuntu/work/discourse-cve49099-head
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Diff text:     /tmp/appmap-review/out/report/text
+Source diff:   git diff eab12546668..a0f5ef6fee4

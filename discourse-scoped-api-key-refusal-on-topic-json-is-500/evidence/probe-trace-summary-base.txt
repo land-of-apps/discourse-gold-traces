@@ -1,0 +1,169 @@
+== goldtrace_api_key_path_scope_probe_control_reads_the_permitted_topic.appmap.json (4168 events, test_status=succeeded)
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 43 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+HTTP GET /t/43.json
+          ApplicationController#guardian
+            ApiKey#request_allowed?
+              ApiKeyScope#permits?
+              -> true
+        ApplicationController#guardian
+    ApplicationController#with_resolved_locale
+        ApplicationController#guardian
+      TopicsController#show
+        SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 43 LIMIT 1 /*action='show',application='Discourse',contr
+        ApplicationController#guardian
+RESPONSE 200
+== goldtrace_api_key_path_scope_probe_control_refuses_a_topic_list_to_an_unknown_key_with_403.appmap.json (288 events, test_status=succeeded)
+HTTP GET /latest.json
+          ApplicationController#guardian
+            raises Discourse::InvalidAccess
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+RESPONSE 403
+== goldtrace_api_key_path_scope_probe_does_not_reveal_the_other_topic_when_the_permitted_id_is_passed_as_a_query_parameter.appmap.json (986 events, test_status=succeeded)
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 44 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 43 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+HTTP GET /t/44.json
+          ApplicationController#guardian
+            ApiKey#request_allowed?
+              ApiKeyScope#permits?
+              -> None
+            raises Discourse::InvalidAccess
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApplicationController#guardian
+        ApiKey#request_allowed?
+          ApiKeyScope#permits?
+          -> None
+        raises Discourse::InvalidAccess
+  ApiKey#request_allowed?
+    ApiKeyScope#permits?
+    -> None
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApplicationController#guardian
+        ApiKey#request_allowed?
+          ApiKeyScope#permits?
+          -> None
+        raises Discourse::InvalidAccess
+RESPONSE 500
+== goldtrace_api_key_path_scope_probe_refuses_a_topic_s_JSON_view_to_an_unknown_key_with_403.appmap.json (642 events, test_status=failed)
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 44 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+HTTP GET /t/44.json
+          ApplicationController#guardian
+            raises Discourse::InvalidAccess
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApplicationController#guardian
+        raises Discourse::InvalidAccess
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApplicationController#guardian
+        raises Discourse::InvalidAccess
+RESPONSE 500
+== goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_HTML_view_with_403.appmap.json (432 events, test_status=succeeded)
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 44 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 43 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+HTTP GET /t/44
+          ApplicationController#guardian
+            ApiKey#request_allowed?
+              ApiKeyScope#permits?
+              -> None
+            raises Discourse::InvalidAccess
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApiKey#request_allowed?
+      ApiKeyScope#permits?
+      -> None
+  ApiKey#request_allowed?
+    ApiKeyScope#permits?
+    -> None
+RESPONSE 403
+== goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_JSON_view_with_403_like_every_other_scoped_refusal.appmap.json (980 events, test_status=failed)
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 44 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 43 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+HTTP GET /t/44.json
+          ApplicationController#guardian
+            ApiKey#request_allowed?
+              ApiKeyScope#permits?
+              -> None
+            raises Discourse::InvalidAccess
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApplicationController#guardian
+        ApiKey#request_allowed?
+          ApiKeyScope#permits?
+          -> None
+        raises Discourse::InvalidAccess
+  ApiKey#request_allowed?
+    ApiKeyScope#permits?
+    -> None
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+      ApplicationController#guardian
+        ApiKey#request_allowed?
+          ApiKeyScope#permits?
+          -> None
+        raises Discourse::InvalidAccess
+RESPONSE 500
+== goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_posts_with_403_when_the_permitted_id_is_passed_as_a_query_parameter.appmap.json (450 events, test_status=succeeded)
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 44 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+SQL SELECT "topics".* FROM "topics" WHERE "topics"."id" = 43 LIMIT 1 /*application='Discourse',thread_id='5728'*/
+HTTP GET /t/44/posts.json
+          ApplicationController#guardian
+            ApiKey#request_allowed?
+              ApiKeyScope#permits?
+              -> None
+            raises Discourse::InvalidAccess
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+  ApplicationController#rescue_discourse_actions
+    ApplicationController#with_resolved_locale
+    ApplicationController#with_resolved_locale
+      ApiKey#request_allowed?
+        ApiKeyScope#permits?
+        -> None
+  ApiKey#request_allowed?
+    ApiKeyScope#permits?
+    -> None
+RESPONSE 403

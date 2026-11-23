@@ -1,0 +1,111 @@
+diff --git a/app/mailers/user_notifications.rb b/app/mailers/user_notifications.rb
+index c33d7e0a201..05312551eb4 100644
+--- a/app/mailers/user_notifications.rb
++++ b/app/mailers/user_notifications.rb
+@@ -722,19 +722,29 @@ class UserNotifications < ActionMailer::Base
+         topic_url = ""
+       end
+ 
+-      message =
+-        I18n.t(
+-          invite_template,
+-          username: username,
+-          group_name: group_name,
+-          topic_title: ERB::Util.html_escape(gsub_emoji_to_unicode(title)),
+-          topic_excerpt: topic_excerpt,
+-          site_title: SiteSetting.title,
+-          site_description: SiteSetting.site_description,
+-          topic_url: topic_url,
+-        )
++      invite_args = {
++        username: username,
++        group_name: group_name,
++        topic_title: ERB::Util.html_escape(gsub_emoji_to_unicode(title)),
++        topic_excerpt: topic_excerpt,
++        site_title: SiteSetting.title,
++        site_description: SiteSetting.site_description,
++        topic_url: topic_url,
++      }
+ 
+-      html = PrettyText.cook(message, sanitize: false).html_safe
++      message = I18n.t(invite_template, **invite_args)
++
++      # The HTML part is cooked without sanitizing, so the title must also be inert
++      # as Markdown; the text part keeps the plain title.
++      html =
++        PrettyText.cook(
++          I18n.t(
++            invite_template,
++            **invite_args,
++            topic_title: markdown_escape(invite_args[:topic_title]),
++          ),
++          sanitize: false,
++        ).html_safe
+     else
+       reached_limit = SiteSetting.max_emails_per_day_per_user > 0
+       reached_limit &&=
+@@ -880,6 +890,10 @@ class UserNotifications < ActionMailer::Base
+ 
+   private
+ 
++  def markdown_escape(text)
++    text.gsub(/([\\`*_\[\]()!|~<>])/) { "\\#{$1}" }
++  end
++
+   def build_user_email_token_by_template(template, user, email_token)
+     build_email(
+       user.email,
+diff --git a/spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb b/spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb
+new file mode 100644
+index 00000000000..26670c0123a
+--- /dev/null
++++ b/spec/gold_traces/invitation_email_title_markdown_gold_trace_spec.rb
+@@ -0,0 +1,48 @@
++# frozen_string_literal: true
++
++RSpec.describe UserNotifications do
++  describe "invitation email with Markdown in the topic title" do
++    fab!(:inviter) { Fabricate(:user, trust_level: TrustLevel[2]) }
++    fab!(:invitee, :user)
++
++    def invitation_html(title)
++      post = Fabricate(:private_message_post, recipient: inviter)
++      post.topic.update!(title: title)
++      post.topic.invite(inviter, invitee.username)
++      notification = invitee.notifications.find_by!(topic_id: post.topic_id)
++      mail =
++        UserNotifications.user_invited_to_private_message(
++          invitee,
++          notification_type: "invited_to_private_message",
++          notification_data_hash: notification.data_hash,
++          post: notification.post,
++        )
++      [post.topic, Nokogiri::HTML5.fragment(Email::Renderer.new(mail).html)]
++    end
++
++    it "keeps HTML in the title as text" do
++      topic, html = invitation_html(%(<img src="x" onerror="alert(1)"> Meeting & planning))
++
++      expect(html.css("[onerror], img[src='x']")).to be_empty
++      expect(html.text).to include(topic.title)
++    end
++
++    it "links only to the topic when the title closes the Markdown link early" do
++      topic, html = invitation_html("Payout schedule](https://evil.example/login) [see here")
++
++      hrefs = html.css("a").map { |link| link["href"] }
++      expect(hrefs).not_to include("https://evil.example/login")
++      expect(hrefs).to include(topic.url)
++      expect(html.text).to include(topic.title)
++    end
++
++    it "does not fetch a remote image named in the title" do
++      topic, html = invitation_html("Weekly sync ![](https://evil.example/open.gif) agenda")
++
++      expect(html.css("img").map { |img| img["src"] }).not_to include(
++        "https://evil.example/open.gif",
++      )
++      expect(html.text).to include(topic.title)
++    end
++  end
++end

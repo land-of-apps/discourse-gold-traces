@@ -1,0 +1,39 @@
+=> Booting Puma
+=> Rails 8.0.5.1 application starting in test 
+=> Run `bin/rails server --help` for more startup options
+Puma starting in single mode...
+* Puma version: 8.0.2 ("Into the Arena")
+* Ruby version: ruby 3.4.10 (2026-06-30 revision 2b0b7728dc) +PRISM [x86_64-linux]
+*  Min threads: 0
+*  Max threads: 5
+*  Environment: test
+*          PID: 98750
+Exiting
+/home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/binder.rb:344:in 'TCPServer#initialize': Address already in use - bind(2) for "0.0.0.0" port 3999 (Errno::EADDRINUSE)
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/binder.rb:344:in 'IO.new'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/binder.rb:344:in 'Puma::Binder#add_tcp_listener'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/binder.rb:173:in 'block in Puma::Binder#parse'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/binder.rb:156:in 'Array#each'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/binder.rb:156:in 'Puma::Binder#parse'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/runner.rb:166:in 'Puma::Runner#load_and_bind'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/single.rb:44:in 'Puma::Single#run'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/puma/launcher.rb:208:in 'Puma::Launcher#run'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/puma-8.0.2/lib/rack/handler/puma.rb:79:in 'Puma::RackHandler#run'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/rack-2.2.24/lib/rack/server.rb:327:in 'Rack::Server#start'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/commands/server/server_command.rb:38:in 'Rails::Server#start'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/commands/server/server_command.rb:145:in 'block in Rails::Command::ServerCommand#perform'
+	from <internal:kernel>:91:in 'Kernel#tap'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/commands/server/server_command.rb:136:in 'Rails::Command::ServerCommand#perform'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/thor-1.5.0/lib/thor/command.rb:28:in 'Thor::Command#run'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/thor-1.5.0/lib/thor/invocation.rb:127:in 'Thor::Invocation#invoke_command'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/command/base.rb:178:in 'Rails::Command::Base#invoke_command'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/thor-1.5.0/lib/thor.rb:538:in 'Thor.dispatch'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/command/base.rb:73:in 'Rails::Command::Base.perform'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/command.rb:65:in 'block in Rails::Command.invoke'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/command.rb:143:in 'Rails::Command.with_argv'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/command.rb:63:in 'Rails::Command.invoke'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/railties-8.0.5.1/lib/rails/commands.rb:18:in '<main>'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/3.4.0/bundled_gems.rb:82:in 'Kernel.require'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/3.4.0/bundled_gems.rb:82:in 'block (2 levels) in Kernel#replace_require'
+	from /home/ubuntu/.local/share/mise/installs/ruby/3.4.10/lib/ruby/gems/3.4.0/gems/bootsnap-1.25.0/lib/bootsnap/load_path_cache/core_ext/kernel_require.rb:33:in 'Kernel#require'
+	from bin/rails:18:in '<main>'

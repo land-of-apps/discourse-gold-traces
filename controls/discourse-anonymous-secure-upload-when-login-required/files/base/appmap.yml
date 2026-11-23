@@ -1,0 +1,58 @@
+# AppMap recording for Discourse. Records the application's own code (app/ and lib/)
+# and the two layers its behavior turns on: the request pipeline and the persistence
+# driver, shallow. Site setting plumbing and enum lookups decide nothing about who may
+# do what and are excluded because they were most of every recording. The page shell
+# rendered around a 404 or a sign in (themes, content security policy, the preloaded
+# site JSON and its serializers, view helpers) is excluded too: it is cached in Redis,
+# so which run computes it and which run reads it back is a matter of test order, and
+# it made the recordings differ from run to run without any change in behavior.
+name: discourse
+appmap_dir: tmp/appmap
+language: ruby
+packages:
+  - path: app
+  - path: lib
+    exclude:
+      - lib/site_setting_extension.rb
+      - lib/site_settings/
+      - lib/enum.rb
+      - lib/distributed_cache.rb
+      - lib/current_user.rb
+# HTTP requests and SQL queries are recorded by the agent's Rails hooks whatever the
+# packages list says, so the rack and activerecord gems are not listed: recording their
+# internals added header and attribute reads whose count varied from run to run.
+exclude:
+  - Discourse::Utils
+  - I18n
+  - I18n::Backend::DiscourseI18n
+  - I18n::Backend::FallbackLocaleList
+  - GlobalSetting
+  - GlobalSetting::BlankProvider
+  - GlobalSetting::EnvProvider
+  - GlobalSetting::FileProvider
+  - SiteSetting
+  - SiteSettingExtension
+  - Guardian::AnonymousUser
+  - CurrentUser
+  - Auth::DefaultCurrentUserProvider
+  - Theme
+  - ThemeField
+  - ContentSecurityPolicy
+  - ContentSecurityPolicy::Builder
+  - ContentSecurityPolicy::Extension
+  - ContentSecurityPolicy::Middleware
+  - DiscourseRedis
+  - Site
+  - SiteSerializer
+  - ApplicationSerializer
+  - ApplicationHelper
+  - CategoryGuardian#can_see_serialized_category?
+  - CategoryGuardian#secure_category_ids
+  - "ApplicationController#preload_json"
+  - "ApplicationController#store_preloaded"
+functions:
+  - methods:
+      - "Guardian#can_see?"
+      - "UploadsController#handle_secure_upload_request"
+    path: app
+    labels: [security.authorization]

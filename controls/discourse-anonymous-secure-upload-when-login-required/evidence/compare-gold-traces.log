@@ -1,0 +1,20 @@
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (10 AppMap(s))...
+Archiving head (13 AppMap(s))...
+Comparing...
+Base: eab12546668 = eab12546668 test(probe): anonymous secure upload access when login is required, fails on this revision, recordings kept as evidence (10 gold traces)
+Head: HEAD = a0f5ef6fee4 test(probe): anonymous secure upload access when login is required, gold traces seeded (13 gold traces)
+
+Traces: 0 changed, 3 new, 0 removed.
+  new      rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_not_required_signed_URL_is_issued_control
+  new      rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused
+  new      rspec/secure_upload_access_by_an_anonymous_visitor_member_login_required_public_post_signed_URL_is_issued_control
+SQL: 2 new queries, 0 removed.
+API: no breaking change, 0 other difference(s).
+Scanner findings: 0 new, 0 resolved.
+
+Command:       node /home/ubuntu/repos/goldtrace-examples/skills/appmap-review/assets/review.mjs compare --base eab12546668 --head HEAD --dir gold_traces
+Run in:        /home/ubuntu/work/discourse-cve49099-head
+Change report: /tmp/appmap-review/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review/out/report/diff
+Source diff:   git diff eab12546668..a0f5ef6fee4

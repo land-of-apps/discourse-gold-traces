@@ -1,0 +1,313 @@
+{
+  "testFailures": [],
+  "newAppMaps": [],
+  "removedAppMaps": [],
+  "changedAppMaps": [
+    {
+      "appmap": "adhoc/anonymous visitor, login required",
+      "sequenceDiagramDiff": "adhoc/anonymous visitor, login required.diff.sequence.json"
+    }
+  ],
+  "sequenceDiagramDiff": {
+    "changed HTTP server request `GET /secure-uploads/*path` to return 403 instead of 302\n  changed function call `controllers#with_resolved_locale` to return exception! instead of string\n    changed function call `controllers#show_secure` to return exception! instead of string\n      added function call `app#handle_secure_upload_request`\n    added function call `freedom_patches.locale=`\n    removed function call `lib#ensure_vary_header`\n    removed function call `controllers#conditionally_allow_site_embedding`\n    removed function call `controllers#dont_cache_page`\n    removed function call `controllers#perform_refresh_session`\n    removed function call `lib#add_readonly_header`\n  added function call `controllers#rescue_discourse_actions`\n2 times:     added function call `controllers#with_resolved_locale`\n2 times:       added function call `lib.anonymous_locale`\n      changed function call `freedom_patches.handle_secure_upload_request` to function call `freedom_patches.ensure_all_loaded!` and changed to return array instead of string\n3 times:       added function call `freedom_patches.locale=`\n      added loop\n    added function call `controllers#handle_theme`\n      added function call `controllers#resolve_safe_mode`\n2 times:       added function call `lib#allow_themes?`\n      added function call `controllers#guardian`\n      added function call `freedom_patches.ensure_all_loaded!`\n      added function call `freedom_patches.t`\n      added function call `views.render`": [
+      "adhoc/anonymous visitor, login required"
+    ]
+  },
+  "appMapMetadata": {
+    "base": {
+      "adhoc/anonymous visitor, login required": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.2.11"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "7.0.8"
+          },
+          {
+            "name": "rspec",
+            "version": "3.12.2"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-base",
+          "commit": "ada87e847d9f40069bae4466dd50ef1343f11802"
+        },
+        "name": "secure upload access by an anonymous visitor anonymous visitor, login required: no signed URL, request is refused",
+        "source_location": "spec/requests/goldtrace_secure_uploads_probe_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "failed",
+        "test_failure": {
+          "message": "\nexpected: 403\n     got: 302\n\n(compared using ==)\n",
+          "location": "spec/requests/goldtrace_secure_uploads_probe_spec.rb:28"
+        },
+        "exception": {
+          "class": "RSpec::Expectations::ExpectationNotMetError",
+          "message": "\nexpected: 403\n     got: 302\n\n(compared using ==)\n"
+        }
+      }
+    },
+    "head": {
+      "adhoc/anonymous visitor, login required": {
+        "app": "discourse",
+        "language": {
+          "name": "ruby",
+          "engine": "ruby",
+          "version": "3.2.11"
+        },
+        "client": {
+          "name": "appmap",
+          "url": "https://github.com/applandinc/appmap-ruby",
+          "version": "1.1.1"
+        },
+        "frameworks": [
+          {
+            "name": "rails",
+            "version": "7.0.8"
+          },
+          {
+            "name": "rspec",
+            "version": "3.12.2"
+          }
+        ],
+        "git": {
+          "repository": "https://github.com/discourse/discourse.git",
+          "branch": "appmap-head",
+          "commit": "8210edaa212d4538d1494f83e0c0f670229a029b"
+        },
+        "name": "secure upload access by an anonymous visitor anonymous visitor, login required: no signed URL, request is refused",
+        "source_location": "spec/requests/goldtrace_secure_uploads_probe_spec.rb",
+        "recorder": {
+          "name": "rspec",
+          "type": "tests"
+        },
+        "test_status": "succeeded",
+        "sanitized": {
+          "version": "3.203.0",
+          "allow_values": []
+        }
+      }
+    }
+  },
+  "findingDiff": {
+    "new": [],
+    "resolved": []
+  },
+  "sqlDiff": {
+    "newQueries": [
+      {
+        "query": "SELECT \"categories\".\"updated_at\" FROM \"categories\" WHERE (uploaded_background_id IS NOT ?) ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"color_scheme_colors\".* FROM \"color_scheme_colors\" WHERE \"color_scheme_colors\".\"color_scheme_id\" = ? ORDER BY id ASC ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"color_schemes\".* FROM \"color_schemes\" WHERE \"color_schemes\".\"id\" = ? LIMIT ?",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"color_schemes\".* FROM \"color_schemes\" WHERE \"color_schemes\".\"id\" = ? LIMIT ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"optimized_images\".* FROM \"optimized_images\" WHERE \"optimized_images\".\"upload_id\" = ? AND \"optimized_images\".\"height\" = ? AND \"optimized_images\".\"width\" = ? LIMIT ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_fields\".\"upload_id\" FROM \"theme_fields\" WHERE \"theme_fields\".\"type_id\" = ? AND \"theme_fields\".\"name\" = ? AND \"theme_fields\".\"theme_id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_fields\".* FROM \"theme_fields\" WHERE \"theme_fields\".\"theme_id\" = ? AND \"theme_fields\".\"name\" = ? AND (\"theme_fields\".\"target_id\" = ? OR \"theme_fields\".\"target_id\" = ?) ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_fields\".* FROM \"theme_fields\" WHERE \"theme_fields\".\"type_id\" = ? AND \"theme_fields\".\"theme_id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_fields\".* FROM \"theme_fields\" WHERE (name = ? AND type_id = ?) AND \"theme_fields\".\"theme_id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_fields\".* FROM \"theme_fields\" WHERE (name IN (?,?,?)) AND \"theme_fields\".\"theme_id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_settings\".* FROM \"theme_settings\" WHERE \"theme_settings\".\"theme_id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"theme_svg_sprites\".\"theme_id\", \"theme_svg_sprites\".\"upload_id\", \"theme_svg_sprites\".\"sprite\" FROM \"theme_svg_sprites\" WHERE \"theme_svg_sprites\".\"theme_id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"themes\".\"color_scheme_id\" FROM \"themes\" WHERE \"themes\".\"id\" = ? LIMIT ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"themes\".* FROM \"themes\" WHERE \"themes\".\"id\" = ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT \"themes\".* FROM \"themes\" WHERE \"themes\".\"id\" = ? ORDER BY \"themes\".\"id\" ASC LIMIT ? ",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT a.attname\n  FROM (\n         SELECT indrelid, indkey, generate_subscripts(indkey, ?) idx\n           FROM pg_index\n          WHERE indrelid = ?::regclass\n            AND indisprimary\n       ) i\n  JOIN pg_attribute a\n    ON a.attrelid = i.indrelid\n   AND a.attnum = i.indkey[i.idx]\n ORDER BY i.idx\n",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT a.attname, format_type(a.atttypid, a.atttypmod),\n       pg_get_expr(d.adbin, d.adrelid), a.attnotnull, a.atttypid, a.atttypmod,\n       c.collname, col_description(a.attrelid, a.attnum) AS comment,\n       attgenerated as attgenerated\n  FROM pg_attribute a\n  LEFT JOIN pg_attrdef d ON a.attrelid = d.adrelid AND a.attnum = d.adnum\n  LEFT JOIN pg_type t ON a.atttypid = t.oid\n  LEFT JOIN pg_collation c ON a.attcollation = c.oid AND a.attcollation <> t.typcollation\n WHERE a.attrelid = ?::regclass\n   AND a.attnum > ? AND NOT a.attisdropped\n ORDER BY a.attnum\n",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      },
+      {
+        "query": "SELECT c.relname FROM pg_class c LEFT JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = ANY (current_schemas(?)) AND c.relname = ? AND c.relkind IN (?,?,?,?,?)",
+        "appmaps": [
+          "adhoc/anonymous visitor, login required"
+        ],
+        "sourceLocations": []
+      }
+    ],
+    "removedQueries": [
+      "SELECT \"categories\".\"id\", \"categories\".\"name\", \"categories\".\"color\", \"categories\".\"topic_id\", \"categories\".\"topic_count\", \"categories\".\"created_at\", \"categories\".\"updated_at\", \"categories\".\"user_id\", \"categories\".\"topics_year\", \"categories\".\"topics_month\", \"categories\".\"topics_week\", \"categories\".\"slug\", \"categories\".\"description\", \"categories\".\"text_color\", \"categories\".\"read_restricted\", \"categories\".\"auto_close_hours\", \"categories\".\"post_count\", \"categories\".\"latest_post_id\", \"categories\".\"latest_topic_id\", \"categories\".\"position\", \"categories\".\"parent_category_id\", \"categories\".\"posts_year\", \"categories\".\"posts_month\", \"categories\".\"posts_week\", \"categories\".\"email_in\", \"categories\".\"email_in_allow_strangers\", \"categories\".\"topics_day\", \"categories\".\"posts_day\", \"categories\".\"allow_badges\", \"categories\".\"name_lower\", \"categories\".\"auto_close_based_on_last_post\", \"categories\".\"topic_template\", \"categories\".\"contains_messages\", \"categories\".\"sort_order\", \"categories\".\"sort_ascending\", \"categories\".\"uploaded_logo_id\", \"categories\".\"uploaded_background_id\", \"categories\".\"topic_featured_link_allowed\", \"categories\".\"all_topics_wiki\", \"categories\".\"show_subcategory_list\", \"categories\".\"num_featured_topics\", \"categories\".\"default_view\", \"categories\".\"subcategory_list_style\", \"categories\".\"default_top_period\", \"categories\".\"mailinglist_mirror\", \"categories\".\"minimum_required_tags\", \"categories\".\"navigate_to_first_post_after_read\", \"categories\".\"search_priority\", \"categories\".\"allow_global_tags\", \"categories\".\"reviewable_by_group_id\", \"categories\".\"read_only_banner\", \"categories\".\"default_list_filter\", \"categories\".\"allow_unlimited_owner_edits_on_first_post\", \"categories\".\"default_slow_mode_seconds\", \"categories\".\"uploaded_logo_dark_id\", \"categories\".\"uploaded_background_dark_id\" FROM \"categories\" WHERE \"categories\".\"id\" = ? LIMIT ? ",
+      "SELECT \"posts\".\"id\", \"posts\".\"user_id\", \"posts\".\"topic_id\", \"posts\".\"post_number\", \"posts\".\"raw\", \"posts\".\"cooked\", \"posts\".\"created_at\", \"posts\".\"updated_at\", \"posts\".\"reply_to_post_number\", \"posts\".\"reply_count\", \"posts\".\"quote_count\", \"posts\".\"deleted_at\", \"posts\".\"off_topic_count\", \"posts\".\"like_count\", \"posts\".\"incoming_link_count\", \"posts\".\"bookmark_count\", \"posts\".\"score\", \"posts\".\"reads\", \"posts\".\"post_type\", \"posts\".\"sort_order\", \"posts\".\"last_editor_id\", \"posts\".\"hidden\", \"posts\".\"hidden_reason_id\", \"posts\".\"notify_moderators_count\", \"posts\".\"spam_count\", \"posts\".\"illegal_count\", \"posts\".\"inappropriate_count\", \"posts\".\"last_version_at\", \"posts\".\"user_deleted\", \"posts\".\"reply_to_user_id\", \"posts\".\"percent_rank\", \"posts\".\"notify_user_count\", \"posts\".\"like_score\", \"posts\".\"deleted_by_id\", \"posts\".\"edit_reason\", \"posts\".\"word_count\", \"posts\".\"version\", \"posts\".\"cook_method\", \"posts\".\"wiki\", \"posts\".\"baked_at\", \"posts\".\"baked_version\", \"posts\".\"hidden_at\", \"posts\".\"self_edits\", \"posts\".\"reply_quoted\", \"posts\".\"via_email\", \"posts\".\"raw_email\", \"posts\".\"public_version\", \"posts\".\"action_code\", \"posts\".\"locked_by_id\", \"posts\".\"image_upload_id\", \"posts\".\"outbound_message_id\" FROM \"posts\" WHERE \"posts\".\"id\" = ? LIMIT ? ",
+      "SELECT \"shared_drafts\".* FROM \"shared_drafts\" WHERE \"shared_drafts\".\"topic_id\" = ? LIMIT ? ",
+      "SELECT \"topics\".\"id\", \"topics\".\"title\", \"topics\".\"last_posted_at\", \"topics\".\"created_at\", \"topics\".\"updated_at\", \"topics\".\"views\", \"topics\".\"posts_count\", \"topics\".\"user_id\", \"topics\".\"last_post_user_id\", \"topics\".\"reply_count\", \"topics\".\"featured_user1_id\", \"topics\".\"featured_user2_id\", \"topics\".\"featured_user3_id\", \"topics\".\"deleted_at\", \"topics\".\"highest_post_number\", \"topics\".\"like_count\", \"topics\".\"incoming_link_count\", \"topics\".\"category_id\", \"topics\".\"visible\", \"topics\".\"moderator_posts_count\", \"topics\".\"closed\", \"topics\".\"archived\", \"topics\".\"bumped_at\", \"topics\".\"has_summary\", \"topics\".\"archetype\", \"topics\".\"featured_user4_id\", \"topics\".\"notify_moderators_count\", \"topics\".\"spam_count\", \"topics\".\"pinned_at\", \"topics\".\"score\", \"topics\".\"percent_rank\", \"topics\".\"subtype\", \"topics\".\"slug\", \"topics\".\"deleted_by_id\", \"topics\".\"participant_count\", \"topics\".\"word_count\", \"topics\".\"excerpt\", \"topics\".\"pinned_globally\", \"topics\".\"pinned_until\", \"topics\".\"fancy_title\", \"topics\".\"highest_staff_post_number\", \"topics\".\"featured_link\", \"topics\".\"reviewable_score\", \"topics\".\"image_upload_id\", \"topics\".\"slow_mode_seconds\", \"topics\".\"bannered_until\", \"topics\".\"external_id\" FROM \"topics\" WHERE \"topics\".\"deleted_at\" IS ? AND \"topics\".\"id\" = ? LIMIT ? ",
+      "SELECT \"users\".* FROM \"users\" WHERE \"users\".\"id\" = ? LIMIT ? "
+    ],
+    "newTables": [
+      "color_scheme_colors",
+      "color_schemes",
+      "optimized_images",
+      "pg_attrdef",
+      "pg_attribute",
+      "pg_class",
+      "pg_collation",
+      "pg_index",
+      "pg_namespace",
+      "pg_type",
+      "theme_fields",
+      "theme_settings",
+      "theme_svg_sprites",
+      "themes"
+    ],
+    "removedTables": [
+      "posts",
+      "shared_drafts",
+      "topics",
+      "users"
+    ]
+  },
+  "apiDiff": {
+    "breakingDifferences": [
+      {
+        "type": "breaking",
+        "action": "remove",
+        "code": "response.status-code.remove",
+        "destinationSpecEntityDetails": [],
+        "entity": "response.status-code",
+        "source": "openapi-diff",
+        "sourceSpecEntityDetails": [
+          {
+            "location": "paths./secure-uploads/*path.get.responses.302",
+            "value": {
+              "content": {
+                "text/html": {}
+              },
+              "description": "Found"
+            }
+          }
+        ]
+      }
+    ],
+    "breakingDifferencesFound": true,
+    "nonBreakingDifferences": [
+      {
+        "type": "non-breaking",
+        "action": "add",
+        "code": "response.status-code.add",
+        "destinationSpecEntityDetails": [
+          {
+            "location": "paths./secure-uploads/*path.get.responses.403",
+            "value": {
+              "content": {
+                "<v3615>": {}
+              },
+              "description": "Forbidden"
+            }
+          }
+        ],
+        "entity": "response.status-code",
+        "source": "openapi-diff",
+        "sourceSpecEntityDetails": []
+      }
+    ],
+    "unclassifiedDifferences": []
+  }
+}

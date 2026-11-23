@@ -1,0 +1,74 @@
+# Gold traces manifest for Discourse, managed by the appmap-gold-traces skill.
+# Record commands run from the repository root. Recordings are read from tmp/appmap
+# (appmap.yml at the root).
+
+schema_version: 2
+
+commands:
+  framework: rspec
+  # Discourse runs examples in random order. A fixed order keeps the first-touch work
+  # (schema cache loads, warm caches) on the same example every run.
+  args: --order defined
+  # The tests need PostgreSQL and Redis. PGHOST/PGPORT/PGUSER/PGPASSWORD name the
+  # database account, RAILS_DB the test database, LOAD_PLUGINS=0 leaves the bundled
+  # plugins out of the boot.
+  record_env:
+    RAILS_ENV: test
+    LOAD_PLUGINS: "0"
+    APPMAP_DISPLAY_PARAMS: "true"
+    # The engine sets APPMAP=true, which turns on request recording as well as rspec
+    # recording and records every request twice. Only the rspec recordings are wanted.
+    APPMAP_RECORD_REQUESTS: "false"
+
+entries:
+  - feature: api key auth
+    test_file: spec/integration/api_keys_spec.rb
+    test_name: "api keys works in headers"
+    appmap_path: rspec/api_keys_works_in_headers.appmap.json
+    summary: >-
+      An unscoped API key in the header authenticates GET /session/current.json.
+  - feature: api key auth
+    test_file: spec/integration/api_keys_spec.rb
+    test_name: "api keys does not allow overloaded requests to bypass granular API key scopes"
+    appmap_path: rspec/api_keys_does_not_allow_overloaded_requests_to_bypass_granular_API_key_scopes.appmap.json
+    summary: >-
+      A topics:read scoped key on an overloaded server is refused a PUT /t/:id.json
+      before the controller (503). The scope check runs in middleware here.
+  - feature: api key auth
+    test_file: spec/integration/api_keys_spec.rb
+    test_name: "api keys allows parameters on ics routes"
+    appmap_path: rspec/api_keys_allows_parameters_on_ics_routes.appmap.json
+    summary: >-
+      api_key as a query parameter is accepted for .ics and refused for .json.
+  - feature: api key scopes
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "allows changing ownership with change_owner scope"
+    appmap_path: rspec/TopicsController_change_post_owners_changing_ownership_with_API_key_allows_changing_ownership_with_change_owner_scope.appmap.json
+    summary: >-
+      A topics:change_owner scoped key posts /t/:id/change-owner.json (200).
+  - feature: api key scopes
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "denies access without change_owner scope"
+    appmap_path: rspec/TopicsController_change_post_owners_changing_ownership_with_API_key_denies_access_without_change_owner_scope.appmap.json
+    summary: >-
+      A topics:read scoped key is refused POST /t/:id/change-owner.json (403).
+  - feature: api key scopes
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "fails to update topic status in an unpermitted category"
+    appmap_path: rspec/TopicsController_status_with_API_key_when_key_scope_has_restricted_params_fails_to_update_topic_status_in_an_unpermitted_category.appmap.json
+    summary: >-
+      A topics:update key restricted to one category_id is refused PUT /t/:id/status.json
+      for another category (403). Parameter restriction on a body parameter.
+  - feature: api key scopes
+    test_file: spec/requests/topics_controller_spec.rb
+    test_name: "updates topic status in a permitted category"
+    appmap_path: rspec/TopicsController_status_with_API_key_when_key_scope_has_restricted_params_updates_topic_status_in_a_permitted_category.appmap.json
+    summary: >-
+      The same key closes a topic in the permitted category (200).
+  - feature: api key admin
+    test_file: spec/requests/admin/api_controller_spec.rb
+    test_name: "creates an scope with allowed parameters"
+    appmap_path: rspec/Admin_ApiController_create_when_logged_in_as_an_admin_Scopes_creates_an_scope_with_allowed_parameters.appmap.json
+    summary: >-
+      An admin creates a key with a topics:write scope restricted to topic_id 55.
+      POST /admin/api/keys.json, the scope mapping is read to build allowed_parameters.

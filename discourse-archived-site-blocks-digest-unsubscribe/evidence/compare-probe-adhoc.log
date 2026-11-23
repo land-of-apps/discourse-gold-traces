@@ -1,0 +1,27 @@
+Output from command in shell 6eb04d:
+note: AppMap CLI 3.203.0 shows a block that moved to another caller as a removal plus an addition; 3.204.0 or later reports it as a move. Update @appland/appmap.
+Archiving base (1 AppMap(s))...
+Archiving head (1 AppMap(s))...
+Comparing...
+Base: appmap-archive-base = 37a71cbaeb4 chore(gold-traces): baseline for login, account creation, content and admin writes, recording /home/ubuntu/work/discourse-archive-head/gold_traces/evidence/base/one-click_unsubscribe_from_a_digest_site_frozen_the_digest_is_still_built_and_its_unsubscribe_URL_still_answers.appmap.json
+Head: appmap-archive-head = f1af42146fd chore(gold-traces): bless HEAD recordings, archive-mode before_action now on every write, recording /home/ubuntu/work/discourse-archive-head/gold_traces/evidence/head/one-click_unsubscribe_from_a_digest_site_frozen_the_digest_is_still_built_and_its_unsubscribe_URL_still_answers.appmap.json
+
+Traces: 1 changed, 0 new, 0 removed.
+  changed  adhoc/one-click unsubscribe, site frozen
+           472 of 529 nodes: 426 added, 27 removed, 19 changed, 0 moved  (diff/adhoc/one-click unsubscribe, site frozen.diff.sequence.json)
+           labels:  security.authorization, site.archived, mvc.template
+           text:    text/adhoc/one-click unsubscribe, site frozen.diff.txt
+Moved blocks: shown as removed plus added (AppMap CLI 3.203.0; 3.204.0 or later reports a move).
+Test failures recorded: 1.
+
+Command:       node /home/ubuntu/skills-release/appmap-review/assets/review.mjs compare --base-appmap gold_traces/evidence/base/one-click_unsubscribe_from_a_digest_site_frozen_the_digest_is_still_built_and_its_unsubscribe_URL_still_answers.appmap.json --head-appmap gold_traces/evidence/head/one-click_unsubscribe_from_a_digest_site_frozen_the_digest_is_still_built_and_its_unsubscribe_URL_still_answers.appmap.json --name "one-click unsubscribe, site frozen" --base appmap-archive-base --head appmap-archive-head --workspace /tmp/appmap-review-probe
+Run in:        /home/ubuntu/work/discourse-archive-head
+Change report: /tmp/appmap-review-probe/out/report/change-report.json
+Diff diagrams: /tmp/appmap-review-probe/out/report/diff
+Diff text:     /tmp/appmap-review-probe/out/report/text
+Source diff:   git diff 37a71cbaeb4..f1af42146fd
+
+
+Exit code: 0
+
+`| tail -12` was parsed out (12 of 21 total lines shown).
