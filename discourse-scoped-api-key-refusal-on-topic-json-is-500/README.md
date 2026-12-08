@@ -1,6 +1,37 @@
 # Discourse: a refused API key gets a 500 from the topic JSON view where every other route says 403
 
-    track          novel, latent on BASE and unchanged by HEAD; not fixed upstream when reviewed
+<!-- cover:start -->
+## At a glance
+
+Discourse API keys can be limited to certain topics. When a key asks for something it may not see, every route answers 403 Forbidden, except the topic JSON view (`/t/{id}.json`), which answers 500 Internal Server Error. Its error handler checks the key again, the check fails again, and the second refusal escapes the handler. Nothing leaks, but a client sees a server crash instead of 'forbidden', and every refused request is logged as a server error. **Resiliency, web requests, access control.** Novel, low, on BASE and unchanged by HEAD (PR 43875).
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**The HTML view** (HEAD `8a02a2cc9d6`): the key check refuses, `rescue_discourse_actions` handles it once, and the answer is 403.
+
+![sequence-html](diagrams/sequence-html.png)
+
+**The JSON view** (HEAD `8a02a2cc9d6`): the handler checks the key again and raises again from inside itself; Rails retries the handler, the same thing happens, and the answer is 500.
+
+![sequence-json](diagrams/sequence-json.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, latent on BASE and unchanged by HEAD; not fixed upstream when reviewed
     upstream       discourse/discourse
     what it is     Forum and community platform, with an HTTP API driven by admin-issued API keys
                    that can be scoped to actions and restricted to parameter values

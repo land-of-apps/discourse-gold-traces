@@ -1,0 +1,90 @@
+{
+ "summary": "Discourse API keys can be limited to certain topics. When a key asks for something it may not see, every route answers 403 Forbidden, except the topic JSON view (`/t/{id}.json`), which answers 500 Internal Server Error. Its error handler checks the key again, the check fails again, and the second refusal escapes the handler. Nothing leaks, but a client sees a server crash instead of 'forbidden', and every refused request is logged as a server error. **Resiliency, web requests, access control.** Novel, low, on BASE and unchanged by HEAD (PR 43875).",
+ "flow": {
+  "title": "What goes wrong (BASE and HEAD)",
+  "steps": [
+   {
+    "title": "An API key limited to topic A asks for topic B",
+    "sub": "GET /t/{B}.json"
+   },
+   {
+    "title": "The key check refuses it",
+    "sub": "ApiKey#request_allowed? \u2192 nil: InvalidAccess",
+    "tone": "good"
+   },
+   {
+    "title": "The error handler runs",
+    "sub": "rescue_discourse_actions checks the key again",
+    "tone": "bad"
+   },
+   {
+    "title": "The second refusal escapes the handler",
+    "sub": "InvalidAccess raised again: 500",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "Every other route",
+   "value": "403 Forbidden",
+   "sub": "A clean refusal",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Topic JSON view",
+   "value": "500 error",
+   "sub": "A refusal reported as a server crash",
+   "tone": "bad"
+  },
+  "caption": "From the recorded requests on HEAD 8a02a2cc9d6 (PR 43875), the same scoped key on the same topic: the HTML view and the JSON view."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-html",
+   "trace": "files/head/gold_traces/evidence/probe/goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_HTML_view_with_403.appmap.json",
+   "caption": "**The HTML view** (HEAD `8a02a2cc9d6`): the key check refuses, `rescue_discourse_actions` handles it once, and the answer is 403.",
+   "notes": {
+    "keep": [
+     "request_allowed?",
+     "rescue_discourse_actions"
+    ],
+    "title": "HTML topic view, refused key (HEAD 8a02a2cc9d6)",
+    "subtitle": "One refusal, handled: 403.",
+    "pageTitle": "HTML topic view, refused key (HEAD 8a02a",
+    "setup": false,
+    "notes": [
+     {
+      "end": "rescue_discourse_actions",
+      "kind": "ok",
+      "lines": [
+       "403 Forbidden"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-json",
+   "trace": "files/head/gold_traces/evidence/probe/goldtrace_api_key_path_scope_probe_refuses_the_other_topic_s_JSON_view_with_403_like_every_other_scoped_refusal.appmap.json",
+   "caption": "**The JSON view** (HEAD `8a02a2cc9d6`): the handler checks the key again and raises again from inside itself; Rails retries the handler, the same thing happens, and the answer is 500.",
+   "notes": {
+    "keep": [
+     "request_allowed?",
+     "rescue_discourse_actions"
+    ],
+    "title": "JSON topic view, refused key (HEAD 8a02a2cc9d6)",
+    "subtitle": "The handler raises again: 500.",
+    "pageTitle": "JSON topic view, refused key (HEAD 8a02a",
+    "setup": false,
+    "notes": [
+     {
+      "end": "rescue_discourse_actions",
+      "kind": "error",
+      "lines": [
+       "Raised again inside the handler: 500"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,6 +1,37 @@
 # Discourse: the Markdown view of a topic hides whispers from admins the JSON view shows them
 
-    track          novel, HEAD introduced it; not fixed upstream when reviewed
+<!-- cover:start -->
+## At a glance
+
+Discourse whispers are staff-only posts inside a topic. PR 43843 added Markdown versions of topic pages (`/t/…/123.md`). The Markdown view decides who may see whispers by its own rule (membership of the whisper group), while every other view treats admins as whisperers. So an admin outside that group sees the whisper in the normal and JSON views, but it is silently missing from the Markdown view, and its Markdown permalink answers 404. Nobody sees more than they should; admins see less. **Access control, web requests, SQL.** Novel, low, introduced by HEAD.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**The JSON view** (HEAD `2b08f13114f`): `visible_post_types` and `whisperer?` let the admin see the whisper; the post stream has both posts.
+
+![sequence-json](diagrams/sequence-json.png)
+
+**The Markdown view** (HEAD `2b08f13114f`): the same checks pass, then `TopicRenderer#render` queries `group_users`, finds no row, and drops the whisper.
+
+![sequence-markdown](diagrams/sequence-markdown.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, HEAD introduced it; not fixed upstream when reviewed
     upstream       discourse/discourse
     what it is     Forum and community platform, with whispers (staff-only replies inside a topic)
     stack          Ruby, Rails 8, PostgreSQL, Redis, RSpec request specs

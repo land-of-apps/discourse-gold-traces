@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "The forum requires login",
+   "sub": "login_required = true"
+  },
+  {
+   "title": "A visitor who is not signed in asks for a secure upload",
+   "sub": "GET /secure-uploads/\u2026"
+  },
+  {
+   "title": "The upload's post is public",
+   "sub": "can_see? asks only about the post",
+   "tone": "bad"
+  },
+  {
+   "title": "The visitor is sent the file",
+   "sub": "A signed URL is issued",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the admin expects",
+  "value": "Login-only forum",
+  "sub": "Nothing readable without signing in",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "File served",
+  "sub": "A guest downloads a secure upload",
+  "tone": "bad"
+ },
+ "caption": "From the recorded request on BASE 50911b257 and HEAD 1b2882363 (the CVE-2023-49099 fix)."
+}

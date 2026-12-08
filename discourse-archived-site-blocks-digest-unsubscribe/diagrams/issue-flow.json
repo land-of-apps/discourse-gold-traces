@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on HEAD",
+ "steps": [
+  {
+   "title": "An admin freezes the site",
+   "sub": "site_archived = true"
+  },
+  {
+   "title": "The digest job still runs",
+   "sub": "Members are selected; UserNotifications#digest builds the mail",
+   "tone": "bad"
+  },
+  {
+   "title": "Each digest carries a one-click unsubscribe header",
+   "sub": "List-Unsubscribe: \u2026/email/unsubscribe/<key>"
+  },
+  {
+   "title": "The member presses unsubscribe",
+   "sub": "block_if_archived refuses: 503",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the member sees",
+  "value": "Unsubscribe link",
+  "sub": "In every digest email",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "503, still subscribed",
+  "sub": "Digests keep coming; the link fails",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test 'site frozen: the digest is still built and its unsubscribe URL still answers' on BASE ebfb4dcae46 and HEAD 0e4f5ade3cf."
+}

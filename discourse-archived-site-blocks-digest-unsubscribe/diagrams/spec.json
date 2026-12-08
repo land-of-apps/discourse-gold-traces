@@ -1,0 +1,97 @@
+{
+ "summary": "PR 'Add archive mode for frozen sites' lets a Discourse site be frozen read-only. But a frozen site still builds and sends digest emails, and those emails carry a one-click unsubscribe link that the frozen site now refuses with a 503 error page. Members keep getting mail they cannot stop, and mail providers see a broken unsubscribe. **Resiliency, web requests, email.** Novel, medium, introduced by HEAD.",
+ "flow": {
+  "title": "What goes wrong on HEAD",
+  "steps": [
+   {
+    "title": "An admin freezes the site",
+    "sub": "site_archived = true"
+   },
+   {
+    "title": "The digest job still runs",
+    "sub": "Members are selected; UserNotifications#digest builds the mail",
+    "tone": "bad"
+   },
+   {
+    "title": "Each digest carries a one-click unsubscribe header",
+    "sub": "List-Unsubscribe: \u2026/email/unsubscribe/<key>"
+   },
+   {
+    "title": "The member presses unsubscribe",
+    "sub": "block_if_archived refuses: 503",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the member sees",
+   "value": "Unsubscribe link",
+   "sub": "In every digest email",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "503, still subscribed",
+   "sub": "Digests keep coming; the link fails",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test 'site frozen: the digest is still built and its unsubscribe URL still answers' on BASE ebfb4dcae46 and HEAD 0e4f5ade3cf."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/probe/one-click_unsubscribe_from_a_digest_site_frozen_the_digest_is_still_built_and_its_unsubscribe_URL_still_answers.appmap.json",
+   "caption": "**Before** (BASE `ebfb4dcae46`): the digest is built with its unsubscribe header, and the one-click POST runs `perform_unsubscribe`, updates `user_options` and redirects (302).",
+   "notes": {
+    "keep": [
+     "digest#1",
+     "header_args",
+     "block_if_archived",
+     "perform_unsubscribe",
+     "unsubscribe",
+     "sql:update \"user_options\""
+    ],
+    "title": "Before the change (BASE ebfb4dcae46)",
+    "subtitle": "The digest's unsubscribe link works.",
+    "pageTitle": "Before the change (BASE ebfb4dcae46)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "perform_unsubscribe",
+      "kind": "ok",
+      "lines": [
+       "Unsubscribed: 302"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/evidence/probe/one-click_unsubscribe_from_a_digest_site_frozen_the_digest_is_still_built_and_its_unsubscribe_URL_still_answers.appmap.json",
+   "caption": "**After** (HEAD `0e4f5ade3cf`): the frozen site still builds the digest, but the unsubscribe POST is stopped by `block_if_archived` (`Discourse::SiteArchived`, 503). `perform_unsubscribe` never runs.",
+   "notes": {
+    "keep": [
+     "digest#1",
+     "header_args",
+     "block_if_archived",
+     "perform_unsubscribe",
+     "unsubscribe",
+     "sql:update \"user_options\""
+    ],
+    "title": "After the change (HEAD 0e4f5ade3cf)",
+    "subtitle": "The digest is still sent; its unsubscribe POST gets a 503.",
+    "pageTitle": "After the change (HEAD 0e4f5ade3cf)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "block_if_archived",
+      "kind": "error",
+      "lines": [
+       "SiteArchived: 503"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

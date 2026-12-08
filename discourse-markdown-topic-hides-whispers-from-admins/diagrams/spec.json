@@ -1,0 +1,105 @@
+{
+ "summary": "Discourse whispers are staff-only posts inside a topic. PR 43843 added Markdown versions of topic pages (`/t/\u2026/123.md`). The Markdown view decides who may see whispers by its own rule (membership of the whisper group), while every other view treats admins as whisperers. So an admin outside that group sees the whisper in the normal and JSON views, but it is silently missing from the Markdown view, and its Markdown permalink answers 404. Nobody sees more than they should; admins see less. **Access control, web requests, SQL.** Novel, low, introduced by HEAD.",
+ "flow": {
+  "title": "What goes wrong on HEAD",
+  "steps": [
+   {
+    "title": "A topic has a regular post and a whisper",
+    "sub": ""
+   },
+   {
+    "title": "An admin outside the whisper group opens it",
+    "sub": "Topic.visible_post_types and whisperer? say: admins see whispers",
+    "tone": "good"
+   },
+   {
+    "title": "They open the Markdown view",
+    "sub": "GET /t/{slug}/{id}.md"
+   },
+   {
+    "title": "TopicRenderer runs its own group check",
+    "sub": "SELECT \u2026 FROM group_users: no row, whisper dropped",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "JSON and web view",
+   "value": "2 posts",
+   "sub": "The admin sees the whisper",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Markdown view",
+   "value": "1 post",
+   "sub": "The whisper is missing; its .md permalink is 404",
+   "tone": "bad"
+  },
+  "caption": "From the recorded requests on HEAD 2b08f13114f (PR 43843), same admin, same topic. The Markdown endpoints are new in this PR, so both diagrams are from HEAD."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-json",
+   "trace": "files/head/gold_traces/evidence/probe/Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_JSON_topic_view_and_the_JSON_post_permalink.appmap.json",
+   "caption": "**The JSON view** (HEAD `2b08f13114f`): `visible_post_types` and `whisperer?` let the admin see the whisper; the post stream has both posts.",
+   "notes": {
+    "keep": [
+     "show#1",
+     "visible_post_types#1",
+     "whisperer?#1",
+     "render#1",
+     "sql:select 1 as one from \"group_users\""
+    ],
+    "title": "JSON topic view, admin (HEAD 2b08f13114f)",
+    "subtitle": "Admins are whisperers: the whisper is shown.",
+    "pageTitle": "JSON topic view, admin (HEAD 2b08f13114f",
+    "setup": false,
+    "notes": [
+     {
+      "kind": "ok",
+      "lines": [
+       "Admin counts as whisperer"
+      ],
+      "after": "whisperer?#1",
+      "lane": "package:app/models/concerns"
+     }
+    ],
+    "hide": [
+     "render_markdown",
+     "render_to_body"
+    ]
+   }
+  },
+  {
+   "name": "sequence-markdown",
+   "trace": "files/head/gold_traces/evidence/probe/Markdown_topic_view_whisper_visibility_as_an_admin_outside_the_whisper_group_shows_the_whisper_in_the_Markdown_topic_view.appmap.json",
+   "caption": "**The Markdown view** (HEAD `2b08f13114f`): the same checks pass, then `TopicRenderer#render` queries `group_users`, finds no row, and drops the whisper.",
+   "notes": {
+    "keep": [
+     "show#1",
+     "visible_post_types#1",
+     "whisperer?#1",
+     "render#1",
+     "sql:select 1 as one from \"group_users\""
+    ],
+    "title": "Markdown topic view, admin (HEAD 2b08f13114f)",
+    "subtitle": "A second, stricter check drops the whisper.",
+    "pageTitle": "Markdown topic view, admin (HEAD 2b08f13",
+    "setup": false,
+    "notes": [
+     {
+      "kind": "error",
+      "lines": [
+       "Not in the group: whisper dropped"
+      ],
+      "after": "render",
+      "lane": "package:lib/markdown_endpoint"
+     }
+    ],
+    "hide": [
+     "render_markdown",
+     "render_to_body"
+    ]
+   }
+  }
+ ]
+}

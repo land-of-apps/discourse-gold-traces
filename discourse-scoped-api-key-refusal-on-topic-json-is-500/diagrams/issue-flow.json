@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong (BASE and HEAD)",
+ "steps": [
+  {
+   "title": "An API key limited to topic A asks for topic B",
+   "sub": "GET /t/{B}.json"
+  },
+  {
+   "title": "The key check refuses it",
+   "sub": "ApiKey#request_allowed? \u2192 nil: InvalidAccess",
+   "tone": "good"
+  },
+  {
+   "title": "The error handler runs",
+   "sub": "rescue_discourse_actions checks the key again",
+   "tone": "bad"
+  },
+  {
+   "title": "The second refusal escapes the handler",
+   "sub": "InvalidAccess raised again: 500",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "Every other route",
+  "value": "403 Forbidden",
+  "sub": "A clean refusal",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Topic JSON view",
+  "value": "500 error",
+  "sub": "A refusal reported as a server crash",
+  "tone": "bad"
+ },
+ "caption": "From the recorded requests on HEAD 8a02a2cc9d6 (PR 43875), the same scoped key on the same topic: the HTML view and the JSON view."
+}

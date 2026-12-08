@@ -1,0 +1,93 @@
+{
+ "summary": "Discourse can mark uploads as secure and can require login for the whole forum. On BASE, a visitor who was not signed in could still fetch a secure upload attached to a public post on a login-only forum: the check only asked whether the post could be seen, and never whether login was required. This is CVE-2023-49099, in production for about four years; the fix refuses guests. **Security, access control, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "The forum requires login",
+    "sub": "login_required = true"
+   },
+   {
+    "title": "A visitor who is not signed in asks for a secure upload",
+    "sub": "GET /secure-uploads/\u2026"
+   },
+   {
+    "title": "The upload's post is public",
+    "sub": "can_see? asks only about the post",
+    "tone": "bad"
+   },
+   {
+    "title": "The visitor is sent the file",
+    "sub": "A signed URL is issued",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the admin expects",
+   "value": "Login-only forum",
+   "sub": "Nothing readable without signing in",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "File served",
+   "sub": "A guest downloads a secure upload",
+   "tone": "bad"
+  },
+  "caption": "From the recorded request on BASE 50911b257 and HEAD 1b2882363 (the CVE-2023-49099 fix)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/base/gold_traces/evidence/base/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json",
+   "caption": "**Before** (BASE `50911b257`): the guardian checks only whether the post is visible; the guest gets a signed URL. The test fails.",
+   "notes": {
+    "keep": [
+     "show_secure#1",
+     "handle_secure_upload_request#1",
+     "can_see?#1",
+     "can_see_post?#1"
+    ],
+    "title": "Before the fix (BASE 50911b257)",
+    "subtitle": "A guest on a login-only forum gets the secure upload.",
+    "pageTitle": "Before the fix (BASE 50911b257)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "handle_secure_upload_request#1",
+      "kind": "error",
+      "lines": [
+       "Guest served the file"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/head/gold_traces/baseline/appmaps/rspec/secure_upload_access_by_an_anonymous_visitor_anonymous_visitor_login_required_no_signed_URL_request_is_refused.appmap.json",
+   "caption": "**After** (HEAD `1b2882363`): `handle_secure_upload_request` refuses an anonymous visitor when login is required (`Discourse::InvalidAccess`).",
+   "notes": {
+    "keep": [
+     "show_secure#1",
+     "handle_secure_upload_request#1",
+     "can_see?#1",
+     "can_see_post?#1"
+    ],
+    "title": "After the fix (HEAD 1b2882363)",
+    "subtitle": "The guest is refused.",
+    "pageTitle": "After the fix (HEAD 1b2882363)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "handle_secure_upload_request#1",
+      "kind": "ok",
+      "lines": [
+       "Refused: InvalidAccess"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

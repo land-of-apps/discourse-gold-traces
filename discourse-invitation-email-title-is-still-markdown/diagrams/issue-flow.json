@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong (BASE and HEAD)",
+ "steps": [
+  {
+   "title": "Someone creates a private message with a crafted title",
+   "sub": "Payout schedule](https://evil.example/login) [see here"
+  },
+  {
+   "title": "They invite another member",
+   "sub": "UserNotifications.user_invited_to_private_message"
+  },
+  {
+   "title": "The title is HTML-escaped, then put into Markdown",
+   "sub": "> **[title](topic url)**: [ ] ( ) are left alone",
+   "tone": "bad"
+  },
+  {
+   "title": "The body is cooked as Markdown",
+   "sub": "The title closes the link and opens its own",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the invitee sees",
+  "value": "A topic link",
+  "sub": "Bold, in Discourse's own email",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Links to evil.example",
+  "sub": "The first link in the email goes to the attacker's page",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test 'links only to the topic when the title closes the Markdown link early' on HEAD 67bc74d0d83 (after PR 44239) and on a local fix branch. The call path is the same on both; the fix escapes Markdown punctuation in the title before cooking."
+}

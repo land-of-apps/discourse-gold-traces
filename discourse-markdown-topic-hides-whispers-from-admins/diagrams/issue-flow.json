@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on HEAD",
+ "steps": [
+  {
+   "title": "A topic has a regular post and a whisper",
+   "sub": ""
+  },
+  {
+   "title": "An admin outside the whisper group opens it",
+   "sub": "Topic.visible_post_types and whisperer? say: admins see whispers",
+   "tone": "good"
+  },
+  {
+   "title": "They open the Markdown view",
+   "sub": "GET /t/{slug}/{id}.md"
+  },
+  {
+   "title": "TopicRenderer runs its own group check",
+   "sub": "SELECT \u2026 FROM group_users: no row, whisper dropped",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "JSON and web view",
+  "value": "2 posts",
+  "sub": "The admin sees the whisper",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Markdown view",
+  "value": "1 post",
+  "sub": "The whisper is missing; its .md permalink is 404",
+  "tone": "bad"
+ },
+ "caption": "From the recorded requests on HEAD 2b08f13114f (PR 43843), same admin, same topic. The Markdown endpoints are new in this PR, so both diagrams are from HEAD."
+}

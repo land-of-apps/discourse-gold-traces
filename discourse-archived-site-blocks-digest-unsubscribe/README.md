@@ -1,6 +1,37 @@
 # Discourse: a frozen site keeps mailing digests whose unsubscribe link it now refuses
 
-    track          novel, HEAD introduced it; not fixed upstream when reviewed
+<!-- cover:start -->
+## At a glance
+
+PR 'Add archive mode for frozen sites' lets a Discourse site be frozen read-only. But a frozen site still builds and sends digest emails, and those emails carry a one-click unsubscribe link that the frozen site now refuses with a 503 error page. Members keep getting mail they cannot stop, and mail providers see a broken unsubscribe. **Resiliency, web requests, email.** Novel, medium, introduced by HEAD.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `ebfb4dcae46`): the digest is built with its unsubscribe header, and the one-click POST runs `perform_unsubscribe`, updates `user_options` and redirects (302).
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `0e4f5ade3cf`): the frozen site still builds the digest, but the unsubscribe POST is stopped by `block_if_archived` (`Discourse::SiteArchived`, 503). `perform_unsubscribe` never runs.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          novel, HEAD introduced it; not fixed upstream when reviewed
     upstream       discourse/discourse
     what it is     Forum and community platform, with digest and notification email
     stack          Ruby, Rails 8, PostgreSQL, Redis, RSpec request specs, Sidekiq jobs

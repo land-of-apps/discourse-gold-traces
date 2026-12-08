@@ -1,6 +1,37 @@
 # Discourse: a visitor who is not signed in could fetch secure uploads from a login-only forum
 
-    track          control, known defect, HEAD is the fix (CVE-2023-49099); the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+Discourse can mark uploads as secure and can require login for the whole forum. On BASE, a visitor who was not signed in could still fetch a secure upload attached to a public post on a login-only forum: the check only asked whether the post could be seen, and never whether login was required. This is CVE-2023-49099, in production for about four years; the fix refuses guests. **Security, access control, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `50911b257`): the guardian checks only whether the post is visible; the guest gets a signed URL. The test fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `1b2882363`): `handle_secure_upload_request` refuses an anonymous visitor when login is required (`Discourse::InvalidAccess`).
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix (CVE-2023-49099); the review found it blind on BASE
     upstream       discourse/discourse
     what it is     Forum and community platform, with uploads that can be marked secure
     stack          Ruby, Rails, PostgreSQL, Redis, RSpec request specs, S3 for uploads

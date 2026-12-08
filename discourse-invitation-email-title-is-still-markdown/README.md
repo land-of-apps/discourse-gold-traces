@@ -1,6 +1,37 @@
 # Discourse: the invitation email still reads the topic title as Markdown
 
-    track          novel (latent, unchanged by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace):
+<!-- cover:start -->
+## At a glance
+
+When someone is invited to a Discourse private message, the invitation email quotes the topic title as a link to the topic. PR 44239 escaped HTML in that title, but the email body is still read as Markdown, so a title can still close the link early and add its own. A title like `Payout schedule](https://evil.example/login) [see here` makes the first, bold link in the email point to the attacker's page; another title can make the email load a remote image. **Security, web content.** Novel, latent on BASE and unchanged by HEAD; a local fix is included.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**With the bug** (HEAD `67bc74d0d83`): the title is HTML-escaped (`unwrapped_html_escape`) and then cooked as Markdown (`cook`, `markdown`). The test fails: the email's first link points to evil.example.
+
+![sequence-head](diagrams/sequence-head.png)
+
+**With the local fix** (`files/fix/fix.patch`): the same calls, but the HTML part is cooked from a copy whose title has Markdown punctuation backslash-escaped. The test passes: the only links go to the topic.
+
+![sequence-fix](diagrams/sequence-fix.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce](#reproduce).
+
+---
+<!-- cover:end -->
+
+track          novel (latent, unchanged by HEAD), chain complete (REVIEW, tracker search, CLAIM, local fix, fix trace):
                    fails identically on BASE and HEAD, not reported or fixed upstream when checked
     upstream       discourse/discourse
     what it is     Forum platform. When a member invites someone to a topic or a private message, Discourse mails

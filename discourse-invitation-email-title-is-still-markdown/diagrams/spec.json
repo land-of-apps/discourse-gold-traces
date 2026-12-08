@@ -1,0 +1,97 @@
+{
+ "summary": "When someone is invited to a Discourse private message, the invitation email quotes the topic title as a link to the topic. PR 44239 escaped HTML in that title, but the email body is still read as Markdown, so a title can still close the link early and add its own. A title like `Payout schedule](https://evil.example/login) [see here` makes the first, bold link in the email point to the attacker's page; another title can make the email load a remote image. **Security, web content.** Novel, latent on BASE and unchanged by HEAD; a local fix is included.",
+ "flow": {
+  "title": "What goes wrong (BASE and HEAD)",
+  "steps": [
+   {
+    "title": "Someone creates a private message with a crafted title",
+    "sub": "Payout schedule](https://evil.example/login) [see here"
+   },
+   {
+    "title": "They invite another member",
+    "sub": "UserNotifications.user_invited_to_private_message"
+   },
+   {
+    "title": "The title is HTML-escaped, then put into Markdown",
+    "sub": "> **[title](topic url)**: [ ] ( ) are left alone",
+    "tone": "bad"
+   },
+   {
+    "title": "The body is cooked as Markdown",
+    "sub": "The title closes the link and opens its own",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the invitee sees",
+   "value": "A topic link",
+   "sub": "Bold, in Discourse's own email",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Links to evil.example",
+   "sub": "The first link in the email goes to the attacker's page",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test 'links only to the topic when the title closes the Markdown link early' on HEAD 67bc74d0d83 (after PR 44239) and on a local fix branch. The call path is the same on both; the fix escapes Markdown punctuation in the title before cooking."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-head",
+   "trace": "files/evidence/head-traces/UserNotifications_invitation_email_with_Markdown_in_the_topic_title_links_only_to_the_topic_when_the_title_closes_the_Markdown_link_early.appmap.json",
+   "caption": "**With the bug** (HEAD `67bc74d0d83`): the title is HTML-escaped (`unwrapped_html_escape`) and then cooked as Markdown (`cook`, `markdown`). The test fails: the email's first link points to evil.example.",
+   "notes": {
+    "keep": [
+     "user_invited_to_private_message#1",
+     "notification_email#1",
+     "send_notification_email#1",
+     "unwrapped_html_escape#7",
+     "cook#9",
+     "markdown#4"
+    ],
+    "title": "With the bug (HEAD 67bc74d0d83)",
+    "subtitle": "The HTML-escaped title is still cooked as Markdown.",
+    "pageTitle": "With the bug (HEAD 67bc74d0d83)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "cook#9",
+      "kind": "error",
+      "lines": [
+       "Title's ']( \u2026 )' becomes a link"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "sequence-fix",
+   "trace": "files/evidence/fix-traces/UserNotifications_invitation_email_with_Markdown_in_the_topic_title_links_only_to_the_topic_when_the_title_closes_the_Markdown_link_early.appmap.json",
+   "caption": "**With the local fix** (`files/fix/fix.patch`): the same calls, but the HTML part is cooked from a copy whose title has Markdown punctuation backslash-escaped. The test passes: the only links go to the topic.",
+   "notes": {
+    "keep": [
+     "user_invited_to_private_message#1",
+     "notification_email#1",
+     "send_notification_email#1",
+     "unwrapped_html_escape#7",
+     "cook#9",
+     "markdown#4"
+    ],
+    "title": "With the local fix (HEAD + fix.patch)",
+    "subtitle": "Markdown punctuation in the title is escaped before cooking.",
+    "pageTitle": "With the local fix (HEAD + fix.patch)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "cook#9",
+      "kind": "ok",
+      "lines": [
+       "Title stays plain text"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
